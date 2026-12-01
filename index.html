@@ -706,19 +706,174 @@
   .jr-s.s2{border-left-color:var(--gold);} .jr-s.s3{border-left-color:var(--good);}
   .jr-s b{display:block; font-family:'Source Serif 4',serif; color:var(--navy);} .jr-s span{display:block; font-size:12.5px;} .jr-s em{font-style:normal; font-size:10.5px; color:var(--muted);}
   @media (max-width:720px){ .fn-r{grid-template-columns:96px minmax(0,1fr) 52px; font-size:11.5px;} }
+  /* ===== v10: header navigation + landing page ===== */
+  .sr{position:absolute; left:-9999px;}
+  .masthead, .tabs{display:none !important;}
+  .nv{background:var(--navy-bg); color:#fff; position:sticky; top:0; z-index:44; box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  .nv-in{max-width:1280px; margin:0 auto; padding:0 32px; height:64px; display:flex; align-items:center; gap:18px;}
+  .nv-brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:#fff; flex:none;}
+  .nv-seal{width:36px; height:36px; border:2px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 9.5px 'Source Serif 4',serif; color:var(--gold);}
+  .nv-name{font:700 19px 'Source Serif 4',serif; white-space:nowrap;}
+  .nv-groups{display:flex; align-items:center; gap:2px; margin-left:auto;}
+  .nv-gb{background:transparent; border:0; color:#dbe2ec; font:600 14px 'Inter',sans-serif; padding:10px 13px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; text-decoration:none; white-space:nowrap; min-height:44px;}
+  .nv-gb:hover, .nv-g.open > .nv-gb{background:rgba(255,255,255,.08); color:#fff;}
+  .nv-g.cur > .nv-gb, .nv-gb.cur{color:#fff; box-shadow:inset 0 -3px 0 var(--gold);}
+  .nv-g{position:relative;}
+  .nv-menu{position:absolute; top:calc(100% + 8px); left:0; min-width:340px; background:var(--white); color:var(--ink); border:1px solid var(--line-soft); border-radius:10px; box-shadow:0 18px 44px rgba(20,24,30,.22); padding:8px; display:none; z-index:50;}
+  .nv-g.open .nv-menu{display:block; animation:cbIn .15s ease;}
+  .nv-menu a, .bn-sheet-in a{display:flex; gap:12px; align-items:flex-start; padding:10px; border-radius:8px; text-decoration:none; color:var(--ink);}
+  .nv-menu a:hover, .bn-sheet-in a:hover, .bn-sheet-in a.on{background:var(--paper);}
+  .nv-menu b, .bn-sheet-in b{display:block; font-size:14px; color:var(--navy);} .nv-menu em, .bn-sheet-in em{display:block; font-style:normal; font-size:12.5px; color:var(--muted); line-height:1.4; margin-top:2px;}
+  .nv-ic{width:38px; height:38px; flex:none; border-radius:9px; display:flex; align-items:center; justify-content:center;}
+  .nv-ic.t1{background:#e5e9f0; color:#1c2b45;} .nv-ic.t2{background:#f3e8c9; color:#7a5a12;} .nv-ic.t3{background:#e3ece2; color:#3f6b4a;} .nv-ic.t4{background:#f2dfe0; color:#8c2f39;}
+  [data-theme=dark] .nv-ic.t1{background:#1f2a3d; color:#a9c0de;} [data-theme=dark] .nv-ic.t2{background:#3a3117; color:#f1d58e;} [data-theme=dark] .nv-ic.t3{background:#1d2b20; color:#9bd1a8;} [data-theme=dark] .nv-ic.t4{background:#3a1d21; color:#e9a5ab;}
+  .nv-tools{display:flex; align-items:center; gap:8px; flex:none;}
+  .nv-ask{display:inline-flex; align-items:center; gap:6px; background:var(--maroon); color:#fff; border:0; border-radius:18px; padding:8px 15px; font:600 13.5px 'Inter',sans-serif; cursor:pointer; min-height:36px;}
+  .nv-ask:hover{background:var(--maroon-dark);}
+  .theme-btn{margin-left:0;}
+  .nv-sub{background:var(--navy-light); border-top:1px solid rgba(255,255,255,.06);} .nv-sub:empty{display:none;}
+  .nv-sub-in{max-width:1280px; margin:0 auto; padding:0 32px; display:flex; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:none;} .nv-sub-in::-webkit-scrollbar{display:none;}
+  .nv-crumb{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-right:10px; white-space:nowrap;}
+  .nv-sub a{color:#c9d2df; text-decoration:none; font-size:13.5px; font-weight:600; padding:11px 13px; white-space:nowrap; border-bottom:3px solid transparent;}
+  .nv-sub a:hover{color:#fff;} .nv-sub a.on{color:#fff; border-bottom-color:var(--gold);}
+  .ex-side{top:76px !important; max-height:calc(100vh - 88px) !important;}
+  body.is-home .wrap{display:none;}
+  /* landing */
+  #view-home{display:none;} #view-home.active{display:block;}
+  .hm-in{max-width:1240px; margin:0 auto; padding-left:32px; padding-right:32px;}
+  .hm-hero{background:var(--navy-bg); color:#fff; border-bottom:4px double var(--gold);}
+  .hm-hero-grid{padding-top:64px; padding-bottom:88px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center;}
+  .hm-copy{display:flex; flex-direction:column; gap:20px;}
+  .hm-kick{margin:0; font-size:13px; font-weight:700; color:#d1a74b;}
+  .hm-copy h1{margin:0; color:#fff; font:700 clamp(34px,4.2vw,54px)/1.06 'Source Serif 4',serif; text-wrap:balance;}
+  .hm-lede{margin:0; font-size:18px; line-height:1.55; color:#c9d2df; max-width:520px;}
+  .hm-search{display:flex; gap:8px; background:#fff; padding:8px; border-radius:10px; max-width:560px; box-shadow:0 12px 32px rgba(0,0,0,.25);}
+  .hm-search input{flex:1; min-width:0; border:0; outline:none; font:16px 'Inter',sans-serif; padding:12px 14px; color:#20242c; background:#fff;}
+  .hm-search button{background:var(--maroon); color:#fff; border:0; border-radius:7px; padding:0 22px; font:600 15px 'Inter',sans-serif; cursor:pointer; min-height:48px;}
+  .hm-chips{display:flex; gap:8px; flex-wrap:wrap;}
+  .hm-chips button{background:transparent; color:#fff; border:1px solid rgba(209,167,75,.6); padding:7px 13px; border-radius:16px; font:500 13px 'Inter',sans-serif; cursor:pointer; min-height:34px;} .hm-chips button:hover{background:rgba(209,167,75,.18);}
+  .hm-card{background:var(--white); color:var(--ink); border-radius:12px; padding:26px; box-shadow:0 24px 60px rgba(0,0,0,.35); display:flex; flex-direction:column; gap:14px;}
+  .hm-card-h{display:flex; justify-content:space-between; align-items:center;} .hm-card-h span{font-size:12px; font-weight:700; color:var(--maroon);} .hm-card-h em{font-style:normal; font-size:11px; font-weight:700; background:var(--gold); color:#1c2b45; padding:3px 9px; border-radius:10px;}
+  .hm-card-t{font:600 18px 'Source Serif 4',serif; color:var(--navy);}
+  .hm-steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px;}
+  .hm-steps div{border:1px solid var(--line-soft); border-left:4px solid #5b7fa6; padding:10px 12px; background:var(--paper);} .hm-steps .s2{border-left-color:var(--gold);} .hm-steps .s3{border-left-color:var(--good);}
+  .hm-steps b{display:block; font-family:'Source Serif 4',serif; color:var(--navy);} .hm-steps span{font-size:13px;}
+  .hm-card p{margin:0; font-size:14px; line-height:1.55; color:var(--muted);} .hm-card a{font-size:14px; font-weight:600; color:var(--maroon);}
+  .hm-stats{margin-top:-44px; position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:var(--white); border:1px solid var(--line-soft); border-radius:10px; box-shadow:0 10px 28px rgba(28,43,69,.1); padding:0;}
+  .hm-stats > div{padding:22px 24px; border-right:1px solid var(--line-soft);} .hm-stats > div:last-child{border-right:0;}
+  .hm-stats b{display:block; font:700 30px 'Source Serif 4',serif; color:var(--navy);} .hm-stats b.hl{color:var(--maroon);} .hm-stats span{font-size:13px; color:var(--muted);}
+  .hm-groups{padding-top:60px; display:flex; flex-direction:column; gap:48px;}
+  .hm-gh{display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:2px solid var(--navy); padding-bottom:10px; margin-bottom:18px;}
+  .hm-gh h2{margin:0; font:700 30px 'Source Serif 4',serif;} .hm-gh span{font-size:14px; color:var(--muted);}
+  .hm-cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;}
+  .hm-c{display:flex; flex-direction:column; gap:10px; text-decoration:none; color:var(--ink); background:var(--white); border:1px solid var(--line-soft); border-radius:10px; padding:20px; min-height:176px; transition:transform .15s, box-shadow .15s, border-color .15s;}
+  .hm-c:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(28,43,69,.12); border-color:var(--gold);}
+  .hm-c b{font:700 18px 'Source Serif 4',serif; color:var(--navy);} .hm-c > span:not(.nv-ic){font-size:14px; line-height:1.5; color:var(--muted);} .hm-c em{margin-top:auto; font-style:normal; font-size:13px; font-weight:600; color:var(--maroon);}
+  .hm-new{margin-top:48px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; background:var(--navy-bg); color:#fff; border-radius:12px; padding:28px 32px;}
+  .hm-new span{font-size:12px; font-weight:700; color:#d1a74b;} .hm-new p{margin:6px 0 0; font-size:15px; line-height:1.5; color:#e3e8ef;}
+  .hm-foot{margin-top:40px; padding-top:24px; padding-bottom:40px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; font-size:13px; color:var(--muted);}
+  /* phone bottom bar */
+  .bn, .bn-sheet{display:none;}
+  @media (max-width:1100px){ .nv-name{display:none;} .nv-gb{padding:10px 9px; font-size:13.5px;} }
+  @media (max-width:980px){ .hm-hero-grid{grid-template-columns:1fr; gap:32px;} .hm-card{display:none;} .hm-cards{grid-template-columns:repeat(2,minmax(0,1fr));} .hm-stats{grid-template-columns:repeat(3,minmax(0,1fr));} .hm-stats > div:nth-child(3){border-right:0;} .hm-stats > div:nth-child(n+4){border-top:1px solid var(--line-soft);} }
+  @media (max-width:720px){
+    .nv-in{padding:0 14px; height:56px;} .nv-name{display:block; font-size:17px;} .nv-groups, .nv-ask span{display:none;} .nv-tools{margin-left:auto;} .nv-ask{padding:8px 10px;}
+    .nv-sub-in{padding:0 10px;} .nv-crumb{display:none;}
+    .ex-side{top:auto !important;}
+    .hm-in{padding-left:14px; padding-right:14px;}
+    .hm-hero-grid{padding-top:26px; padding-bottom:70px;} .hm-lede{font-size:15.5px;}
+    .hm-search{flex-direction:column;} .hm-search button{min-height:46px;}
+    .hm-stats{grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:-44px;} .hm-stats > div{padding:14px 16px; border-right:1px solid var(--line-soft) !important; border-top:0 !important;} .hm-stats > div:nth-child(2n){border-right:0 !important;} .hm-stats > div:nth-child(n+3){border-top:1px solid var(--line-soft) !important;} .hm-stats > div:last-child{grid-column:1/-1; border-right:0 !important;} .hm-stats b{font-size:24px;}
+    .hm-groups{padding-top:30px; gap:30px;} .hm-gh h2{font-size:22px;} .hm-gh span{display:none;}
+    .hm-cards{grid-template-columns:1fr; gap:10px;} .hm-c{flex-direction:row; flex-wrap:wrap; align-items:center; min-height:0; padding:12px 14px; gap:4px 12px;} .hm-c .nv-ic{width:36px; height:36px; grid-row:span 2;} .hm-c b{font:600 15px 'Inter',sans-serif; flex:1;} .hm-c > span:not(.nv-ic){flex-basis:100%; padding-left:48px; font-size:13px; margin-top:-4px;} .hm-c em{display:none;}
+    .hm-new{grid-template-columns:1fr; padding:20px;}
+    body{padding-bottom:72px;}
+    .bn{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); position:fixed; left:0; right:0; bottom:0; z-index:46; background:var(--white); border-top:1px solid var(--line); box-shadow:0 -6px 18px rgba(28,43,69,.08); padding:4px 4px calc(8px + env(safe-area-inset-bottom));}
+    .bn button{background:transparent; border:0; display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 0; min-height:52px; font:600 11px 'Inter',sans-serif; color:var(--muted); cursor:pointer;}
+    .bn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+    .bn button.cur{color:var(--maroon);}
+    .bn-sheet{display:block; position:fixed; left:0; right:0; bottom:64px; z-index:45; transform:translateY(110%); transition:transform .22s ease; pointer-events:none;}
+    .bn-sheet.open{transform:none; pointer-events:auto;}
+    .bn-sheet-in{background:var(--white); border-top:3px solid var(--gold); border-radius:14px 14px 0 0; box-shadow:0 -12px 30px rgba(0,0,0,.18); padding:12px 10px 10px; max-height:70vh; overflow:auto;}
+    .bn-sheet-h{font:700 18px 'Source Serif 4',serif; color:var(--navy); padding:4px 10px 8px;}
+    .cb-fab{display:none !important;}
+    .cmp-tray{bottom:76px !important;}
+  }
+  .hm-stats{max-width:1176px; margin-left:auto; margin-right:auto;}
+  .hm-foot{border-top:0; background:linear-gradient(var(--line),var(--line)) no-repeat 32px 0/calc(100% - 64px) 1px;}
+  .cb-fab{display:none !important;}
+  @media (max-width:720px){ .hm-stats{max-width:none; margin-left:14px; margin-right:14px;} .hm-foot{background-position:14px 0; background-size:calc(100% - 28px) 1px;} }
 </style>
 </head>
-<body>
+<body class="is-home">
 
-<div class="masthead">
-  <div class="kicker">Civil Services Examination &middot; Recommended Candidates</div>
-  <h1>The UPSC CSE Register</h1>
-  <div class="sub">A working archive of finally recommended candidates, 2005&ndash;2025 &mdash; searchable, filterable, and open for your own field notes.</div>
-  <div class="seal">UPSC<br>2005&ndash;25</div>
+<header class="nv" id="nv">
+  <div class="nv-in">
+    <a class="nv-brand" href="#home" data-go="home"><span class="nv-seal">UPSC</span><span class="nv-name">The UPSC CSE Register</span></a>
+    <nav class="nv-groups" aria-label="Main" id="nvGroups"></nav>
+    <div class="nv-tools">
+      <button type="button" class="nv-ask" id="nvAsk"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Ask</span></button>
+      <button class="theme-btn" id="themeBtn" title="Switch light / dark">&#9790; Dark</button>
+    </div>
+  </div>
+  <div class="nv-sub" id="nvSub"></div>
+</header>
+
+<!-- ================= HOME (landing) ================= -->
+<div class="view active" id="view-home">
+  <section class="hm-hero">
+    <div class="hm-in hm-hero-grid">
+      <div class="hm-copy">
+        <p class="hm-kick">Civil Services Examination &middot; 2005 to 2026</p>
+        <h1>Every UPSC result since 2005, one search away.</h1>
+        <p class="hm-lede">Ranks, marks, services, official IAS and IPS cadres, and the Prelims and Mains lists, linked candidate by candidate.</p>
+        <form class="hm-search" id="hmForm">
+          <label for="hmQ" class="sr">Search the Register</label>
+          <input id="hmQ" type="text" placeholder="A name, a roll number, or a question" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+        <div class="hm-chips">
+          <button type="button" data-ask="Who was AIR 1 in 2019?">Who was AIR 1 in 2019?</button>
+          <button type="button" data-ask="IAS closing ranks for OBC">IAS closing ranks for OBC</button>
+          <button type="button" data-ask="0834732">Roll 0834732</button>
+          <button type="button" data-ask="How many cleared Prelims in 2026?">Prelims 2026</button>
+        </div>
+      </div>
+      <div class="hm-card">
+        <div class="hm-card-h"><span>Example answer</span><em>Exam journey</em></div>
+        <b class="hm-card-t">Raghav Jhunjhunwala</b>
+        <div class="hm-steps">
+          <div class="s1"><b>2023</b><span>Cleared Prelims</span></div>
+          <div class="s2"><b>2024</b><span>Interviewed</span></div>
+          <div class="s3"><b>2025</b><span>AIR 4 &middot; IAS</span></div>
+        </div>
+        <p>Cleared Prelims in 2023, reached the interview in 2024, and was selected at AIR 4 in 2025, allotted to the IAS.</p>
+        <a href="#" id="hmExample">Open the full profile &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+  <section class="hm-in hm-stats" aria-label="Key figures" id="hmStats"></section>
+  <main class="hm-in hm-groups" id="hmGroups"></main>
+  <section class="hm-in"><div class="hm-new">
+    <div><span>New &middot; 1 Dec 2026</span><p>Mains lists for CSE-2022 and 2023 added; every year from 2021 is now complete.</p></div>
+    <div><span>New &middot; 30 Nov 2026</span><p>Official IAS and IPS cadre allocations, 2005 to 2024, on the India map.</p></div>
+    <div><span>New &middot; 28 Nov 2026</span><p>CSE-2025 service allocation for all 851 candidates.</p></div>
+  </div></section>
+  <footer class="hm-in hm-foot"><span>Data from UPSC, DoPT and MHA published lists. Not an official website.</span><span>Ask the assistant anything, from any page.</span></footer>
 </div>
 
-<div class="tabs">
-  <div class="tab active" data-view="dashboard">Dashboard</div>
+<nav class="bn" aria-label="Sections" id="bn">
+  <button type="button" data-bn="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+  <button type="button" data-bn="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg>Explore</button>
+  <button type="button" data-bn="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Plan</button>
+  <button type="button" data-bn="cadre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14"/></svg>Cadre</button>
+  <button type="button" data-bn="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Ask</button>
+</nav>
+<div class="bn-sheet" id="bnSheet" role="dialog" aria-label="Pages"><div class="bn-sheet-in" id="bnSheetIn"></div></div>
+
+
+<div class="tabs" aria-hidden="true">
+  <div class="tab" data-view="dashboard">Dashboard</div>
   <div class="tab" data-view="explorer">Explorer</div>
   <div class="tab" data-view="repeats">Repeat Rankers</div>
   <div class="tab" data-view="prelims">Prelims Calculator</div>
@@ -727,13 +882,12 @@
   <div class="tab" data-view="tracker">Prep Tracker</div>
   <div class="tab" data-view="cadre">Cadre Simulation</div>
   <div class="tab" data-view="saved">My Notes</div>
-  <button class="theme-btn" id="themeBtn" title="Switch light / dark">&#9790; Dark</button>
 </div>
 
 <div class="wrap">
 
   <!-- ================= DASHBOARD ================= -->
-  <div class="view active" id="view-dashboard">
+  <div class="view" id="view-dashboard">
     <div class="db-toolbar">
       <div class="db-title">
         <div class="db-kicker">Overview</div>
@@ -3986,6 +4140,108 @@ Style: concise, friendly, plain English. Use short paragraphs, bullet lists, or 
 })();
 
 renderStageDash();
+</script>
+<script>
+/* ================= NAVIGATION + HOME (landing page) ================= */
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const P={chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',
+    funnel:'M3 4h18l-7 8v6l-4 2v-8z',calc:'M6 2h12v20H6zM9 6h6M9 11h1M14 11h1M9 15h1M14 15h1M9 19h6',target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+    check:'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',map:'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14',sim:'M4 6h16M4 12h10M4 18h6M18 14l3 3-3 3',note:'M4 4h12l4 4v12H4zM8 12h8M8 16h5'};
+  const GROUPS=[
+    {id:'explore',label:'Explore results',sub:'21 batches, 2005–2025',tone:'t1',items:[
+      ['dashboard','Dashboard','Trends by year and category, toppers, marks and services at a glance.','chart','Open dashboard'],
+      ['explorer','Explorer','Filter every candidate by year, rank, category, service, cadre or home state.','search','Search candidates'],
+      ['stages','Exam stages','Prelims, interview and final lists, linked by roll number.','funnel','Check a roll number'],
+      ['repeats','Repeat rankers','Candidates who cleared more than once, and how far their rank moved.','repeat','See improvements']]},
+    {id:'plan',label:'Plan my attempt',sub:'Tools for your own preparation',tone:'t2',items:[
+      ['stand','Where would I stand?','Enter expected Mains and interview marks; see your rank in every batch.','target','Try my marks'],
+      ['prelims','Prelims calculator','Score, cut-offs and how many questions you need to get right.','calc','Calculate'],
+      ['tracker','Prep tracker','Hours, topics and mock scores from your Google Sheet.','check','Connect a sheet'],
+      ['saved','My notes','Saved candidate notes, photos and your comparison list.','note','Open my notes']]},
+    {id:'cadre',label:'Cadre & service',sub:'Official allocations and the 2026 policy',tone:'t3',items:[
+      ['map','India cadre map','Where officers were allotted, by year, category and home state.','map','Open the map'],
+      ['cadre','Cadre simulation','Run the 2026 allocation policy for your rank and home state.','sim','Predict my cadre']]}
+  ];
+  const VIEW_OF={map:'cadre'}; const GROUP_OF={}; const LABEL={home:'Home'};
+  GROUPS.forEach(g=>g.items.forEach(([id,l])=>{ GROUP_OF[id]=g.id; LABEL[id]=l; }));
+  const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+  let current='home';
+
+  /* ---------- header groups ---------- */
+  $('nvGroups').innerHTML=`<a href="#home" class="nv-gb nv-home" data-go="home">Home</a>`+GROUPS.map(g=>`<div class="nv-g" data-g="${g.id}"><button type="button" class="nv-gb" aria-expanded="false" aria-haspopup="true">${g.label}<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div class="nv-menu" role="menu">${g.items.map(([id,l,t,ic])=>`<a href="#${id}" data-go="${id}" role="menuitem"><span class="nv-ic ${g.tone}">${svg(P[ic])}</span><span><b>${l}</b><em>${t}</em></span></a>`).join('')}</div></div>`).join('');
+  const closeMenus=()=>document.querySelectorAll('.nv-g.open').forEach(g=>{ g.classList.remove('open'); g.querySelector('.nv-gb').setAttribute('aria-expanded','false'); });
+  document.querySelectorAll('.nv-g .nv-gb').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); const g=b.parentElement; const open=!g.classList.contains('open'); closeMenus(); if(open){ g.classList.add('open'); b.setAttribute('aria-expanded','true'); } }));
+  document.addEventListener('click',e=>{ if(!e.target.closest('.nv-g')) closeMenus(); const s=$('bnSheet'); if(s.classList.contains('open')&&!e.target.closest('#bnSheetIn')&&!e.target.closest('[data-bn]')) s.classList.remove('open'); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeMenus(); $('bnSheet').classList.remove('open'); } });
+
+  /* ---------- routing ---------- */
+  function syncNav(id){
+    current=id; const gid=GROUP_OF[id];
+    document.body.classList.toggle('is-home',id==='home');
+    document.querySelectorAll('.nv-g').forEach(g=>g.classList.toggle('cur',g.dataset.g===gid));
+    document.querySelector('.nv-home').classList.toggle('cur',id==='home');
+    document.querySelectorAll('[data-bn]').forEach(b=>b.classList.toggle('cur',b.dataset.bn===(gid||id)));
+    const g=GROUPS.find(x=>x.id===gid);
+    $('nvSub').innerHTML=g?`<div class="nv-sub-in"><span class="nv-crumb">${g.label}</span>${g.items.map(([i,l])=>`<a href="#${i}" data-go="${i}" class="${i===id?'on':''}">${l}</a>`).join('')}</div>`:'';
+    document.title=(id==='home'?'':LABEL[id]+' · ')+'The UPSC CSE Register';
+    try{ if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id); }catch(e){}
+  }
+  window.goTo=function(id,opts){
+    if(id==='home'){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); $('view-home').classList.add('active'); syncNav('home'); renderHomeStats(); }
+    else {
+      const v=VIEW_OF[id]||id; const t=document.querySelector(`.tab[data-view="${v}"]`); if(!t) return;
+      t.click();
+      if(id==='map') document.querySelector('#csSub div[data-p="map"]').click();
+      else if(id==='cadre'&&document.querySelector('#csSub div[data-p="map"].on')) document.querySelector('#csSub div[data-p="rank"]').click();
+      syncNav(id);
+    }
+    closeMenus(); $('bnSheet').classList.remove('open');
+    if(!(opts&&opts.keepScroll)) window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
+  };
+  document.addEventListener('click',e=>{ const a=e.target.closest('[data-go]'); if(!a) return; e.preventDefault(); goTo(a.dataset.go); });
+  /* keep the header in step when other code switches tabs (chatbot, map links, cards) */
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ $('view-home').classList.remove('active'); const v=t.dataset.view; const id=v==='cadre'&&document.querySelector('#csSub div[data-p="map"].on')?'map':v; if(current!==id) syncNav(id); }));
+  document.querySelectorAll('#csSub div').forEach(d=>d.addEventListener('click',()=>{ if(document.getElementById('view-cadre').classList.contains('active')) syncNav(d.dataset.p==='map'?'map':'cadre'); }));
+  window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(h&&h!==current&&(h==='home'||LABEL[h])) goTo(h); });
+
+  /* ---------- bottom bar (phones) ---------- */
+  document.querySelectorAll('[data-bn]').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.bn; if(k==='home') return goTo('home'); if(k==='ask') return openAsk();
+    const g=GROUPS.find(x=>x.id===k); const s=$('bnSheet');
+    $('bnSheetIn').innerHTML=`<div class="bn-sheet-h">${g.label}</div>`+g.items.map(([id,l,t,ic])=>`<a href="#${id}" data-go="${id}" class="${current===id?'on':''}"><span class="nv-ic ${g.tone}">${svg(P[ic])}</span><span><b>${l}</b><em>${t}</em></span></a>`).join('');
+    s.classList.toggle('open');
+  }));
+
+  /* ---------- ask ---------- */
+  function openAsk(q){ const p=document.getElementById('cbPanel'); if(!p.classList.contains('open')) document.getElementById('cbFab').click(); if(q&&window.RegisterAssistant) setTimeout(()=>RegisterAssistant.send(q),80); }
+  $('nvAsk').addEventListener('click',()=>openAsk());
+  $('hmForm').addEventListener('submit',e=>{ e.preventDefault(); const q=$('hmQ').value.trim(); if(!q) { $('hmQ').focus(); return; } openAsk(q); $('hmQ').value=''; });
+  document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>openAsk(b.dataset.ask)));
+  $('hmExample').addEventListener('click',e=>{ e.preventDefault(); openProfile('RAGHAV JHUNJHUNWALA'); });
+
+  /* ---------- home: groups + live figures ---------- */
+  $('hmGroups').innerHTML=GROUPS.map(g=>`<section class="hm-g"><div class="hm-gh"><h2>${g.label}</h2><span>${g.sub}</span></div><div class="hm-cards">${g.items.map(([id,l,t,ic,cta])=>`<a href="#${id}" data-go="${id}" class="hm-c"><span class="nv-ic ${g.tone}">${svg(P[ic])}</span><b>${l}</b><span>${t}</span><em>${cta} &rsaquo;</em></a>`).join('')}${g.id==='cadre'?`<a href="#explorer" data-go="explorer" class="hm-c hm-c-alt"><span class="nv-ic t4">${svg(P.repeat)}</span><b>Compare candidates</b><span>Tick up to four candidates in the Explorer to see them side by side.</span><em>Start in Explorer &rsaquo;</em></a><a href="#dashboard" data-go="dashboard" class="hm-c hm-c-alt"><span class="nv-ic t3">${svg(P.chart)}</span><b>Which rank gets which service</b><span>Rank ranges and closing ranks for IAS, IPS, IFS and IRS, on the dashboard.</span><em>See closing ranks &rsaquo;</em></a>`:''}</div></section>`).join('');
+  let statsDone=false;
+  async function renderHomeStats(){
+    if(statsDone) return;
+    const rec=DATA.filter(d=>d.rank>0&&d.rank<=2000).length;
+    const cad=(typeof CADRE_FIX!=='undefined')?CADRE_FIX.added:0;
+    const st=(k,v,l,hl)=>`<div><b class="${hl?'hl':''}">${v}</b><span>${l}</span></div>`;
+    $('hmStats').innerHTML=st('rec',rec.toLocaleString(),'recommended candidates')+st('cad',cad.toLocaleString(),'official IAS and IPS cadres')+st('pre','…','Prelims qualifiers, 2021–26')+st('int','…','of interviewees selected')+st('now','…','CSE-2026 now at interview',true);
+    if(window.STAGES){ try{ const F=await STAGES.funnel(); const both=F.filter(f=>f.mains_qualified&&f.recommended);
+      const b=$('hmStats').querySelectorAll('b'); b[2].textContent=F.reduce((a,f)=>a+f.prelims_qualified,0).toLocaleString();
+      b[3].textContent=(both.reduce((a,f)=>a+f.recommended/f.mains_qualified,0)/both.length*100).toFixed(1)+'%';
+      const now=F.find(f=>!f.recommended&&f.mains_qualified); b[4].textContent=now?now.mains_qualified.toLocaleString():'—'; if(now) b[4].nextElementSibling.textContent=`CSE-${now.batch} now at interview`; }catch(e){} }
+    statsDone=true;
+  }
+  /* ---------- start ---------- */
+  const start=location.hash.slice(1);
+  if(start&&start!=='home'&&LABEL[start]) setTimeout(()=>goTo(start),0); else { syncNav('home'); renderHomeStats(); }
+})();
+
 </script>
 </body>
 </html>
