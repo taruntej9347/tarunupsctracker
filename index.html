@@ -642,6 +642,45 @@
   .cm-layout > *{min-width:0;} @media (max-width:900px){ .cm-layout{grid-template-columns:minmax(0,1fr) !important;} }
   .cm-side{overflow:hidden;} .cm-stats{flex-wrap:wrap;}
   .cm-credit{font-size:10.5px; color:var(--muted); text-align:center; margin-top:4px;}
+  /* ===== v7: Register assistant ===== */
+  .cb-fab{position:fixed; right:20px; bottom:20px; z-index:58; display:flex; align-items:center; gap:7px; background:var(--maroon); color:#fff; border:0; border-radius:28px; padding:12px 18px 12px 14px; font:600 14px 'Inter',sans-serif; cursor:pointer; box-shadow:0 10px 28px rgba(140,47,57,.35); transition:transform .15s, box-shadow .15s;}
+  .cb-fab:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(140,47,57,.42);}
+  body:has(.cb-panel.open) .cb-fab{opacity:0; pointer-events:none;}
+  .cb-panel{position:fixed; right:20px; bottom:20px; z-index:59; width:420px; height:min(640px, calc(100vh - 40px)); background:var(--white); border:1px solid var(--line); border-radius:12px; box-shadow:0 24px 60px rgba(20,24,30,.28); display:flex; flex-direction:column; overflow:hidden; transform:translateY(16px) scale(.98); opacity:0; pointer-events:none; transition:transform .2s ease, opacity .2s ease;}
+  .cb-panel.open{transform:none; opacity:1; pointer-events:auto;}
+  .cb-head{display:flex; align-items:center; gap:8px; padding:14px 14px 12px 18px; background:var(--navy-bg); color:#fff; border-bottom:3px solid var(--gold);}
+  .cb-head > div{flex:1; min-width:0;} .cb-head b{font-family:'Source Serif 4',serif; font-size:16px; font-weight:600;}
+  .cb-k{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+  .cb-mode{font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:10px; background:rgba(255,255,255,.14); color:#dbe2ec; cursor:help;} .cb-mode.ai{background:var(--gold); color:#1c2b45;}
+  .cb-x{background:transparent; border:0; color:#c9d2df; font-size:20px; cursor:pointer; width:30px; height:30px; border-radius:6px; line-height:1;} .cb-x:hover{background:rgba(255,255,255,.1); color:#fff;}
+  .cb-body{flex:1; overflow-y:auto; padding:16px 14px; display:flex; flex-direction:column; gap:10px; background:var(--paper);}
+  .cb-m{max-width:92%; font-size:13.2px; line-height:1.55; padding:10px 13px; border-radius:12px; animation:cbIn .2s ease;}
+  @keyframes cbIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .cb-m.user{align-self:flex-end; background:var(--navy-bg); color:#fff; border-bottom-right-radius:4px;}
+  .cb-m.bot{align-self:flex-start; background:var(--white); border:1px solid var(--line-soft); border-bottom-left-radius:4px; color:var(--ink); max-width:100%;}
+  .cb-m p{margin:0 0 7px;} .cb-m p:last-child{margin-bottom:0;} .cb-m ul{margin:4px 0 8px; padding-left:18px;} .cb-m li{margin:2px 0;}
+  .cb-m code{background:var(--paper-dark); padding:0 4px; border-radius:3px; font-size:12px;} .cb-m a{color:var(--maroon);}
+  .cb-h{font-family:'Source Serif 4',serif; font-weight:700; color:var(--navy); margin:6px 0 4px;}
+  .cb-mut{color:var(--muted); font-size:11.5px;}
+  .cb-tw{overflow-x:auto; margin:6px 0 8px; border:1px solid var(--line-soft); border-radius:6px;}
+  .cb-t{border-collapse:collapse; width:100%; font-size:12px;} .cb-t th{background:var(--paper-dark); color:var(--navy); text-align:left; padding:5px 8px; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap;}
+  .cb-t td{padding:5px 8px; border-top:1px solid var(--line-soft); white-space:nowrap;} .cb-t tr:nth-child(even) td{background:var(--paper);}
+  .cb-card{margin-bottom:8px;} .cb-card > b{font-family:'Source Serif 4',serif; font-size:15px; color:var(--navy);}
+  .cb-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .cb-chip{background:var(--white); border:1px solid var(--gold); color:var(--maroon); font:500 12px 'Inter',sans-serif; padding:5px 10px; border-radius:14px; cursor:pointer; text-align:left;} .cb-chip:hover{background:var(--gold); color:#fff;}
+  .cb-act{margin-top:6px; background:var(--maroon); color:#fff; border:0; font:600 12px 'Inter',sans-serif; padding:6px 11px; border-radius:5px; cursor:pointer;} .cb-act:hover{background:var(--maroon-dark);}
+  .cb-typing{display:flex; gap:4px; padding:3px 0;} .cb-typing i{width:7px; height:7px; border-radius:50%; background:var(--muted); animation:cbDot 1s infinite;} .cb-typing i:nth-child(2){animation-delay:.15s;} .cb-typing i:nth-child(3){animation-delay:.3s;}
+  @keyframes cbDot{0%,80%,100%{opacity:.25; transform:translateY(0)}40%{opacity:1; transform:translateY(-3px)}}
+  .cb-in{display:flex; gap:8px; padding:10px 12px; border-top:1px solid var(--line-soft); background:var(--white); align-items:flex-end;}
+  .cb-in textarea{flex:1; resize:none; border:1px solid var(--line); border-radius:8px; padding:9px 11px; font:13.5px 'Inter',sans-serif; background:var(--paper); color:var(--ink); max-height:120px; outline:none;} .cb-in textarea:focus{border-color:var(--maroon);}
+  .cb-in button{width:40px; height:40px; border:0; border-radius:8px; background:var(--maroon); color:#fff; font-size:17px; cursor:pointer; flex:none;}
+  body:has(.cmp-tray.show) .cb-fab{bottom:92px;}
+  @media (max-width:720px){
+    .cb-fab{right:14px; bottom:14px; padding:13px; border-radius:50%;} .cb-fab span{display:none;}
+    body:has(.cmp-tray.show) .cb-fab{bottom:150px;}
+    .cb-panel{right:0; bottom:0; width:100%; height:100%; border-radius:0; border:0;}
+    .cb-m{max-width:96%;}
+  }
 </style>
 </head>
 <body>
@@ -1227,6 +1266,13 @@
 </div>
 
 <script>
+/* file saving: inside a Claude artifact use the downloads capability; elsewhere a normal download */
+window.rgSave=async function(name,text,type){
+  try{ if(window.claude&&window.claude.use){ const d=await window.claude.use('downloads'); if(d){ await d.save({filename:name,data:new Blob([text],{type:type||'text/csv'})}); return; } } }catch(e){ if(e&&e.code&&e.code!=='unavailable') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:type||'text/csv'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+};
+</script>
+<script>
 /* storage fallback: window.storage exists inside Claude; elsewhere use this browser's localStorage */
 if(!window.storage){ window.storage={
   async get(k){ const v=localStorage.getItem('rg:'+k); return v==null?null:{key:k,value:v}; },
@@ -1529,7 +1575,7 @@ function escAttr(s){ return s.replace(/"/g,'&quot;'); }
   $('exExport').addEventListener('click',()=>{
     const rows=applyFilters(); const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
     const csv=[['Year','AIR','Name','Roll','Category','PwBD','Service','Cadre','HomeState','InsiderOutsider','Written','Interview','Final'].join(',')].concat(rows.map(d=>[d.yr,d.rank,q(d.name),q(d.roll),d.comm,d.pwbd,q(d.service),q(d.cadre||''),q(d.home||''),d.io||'',d.wt??'',d.pt??'',d.ft??''].join(','))).join('\n');
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=`upsc_register_${rows.length}_rows.csv`; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+    window.rgSave(`upsc_register_${rows.length}_rows.csv`,csv,'text/csv');
   });
 })();
 
@@ -2968,7 +3014,7 @@ if(typeof module!=='undefined'&&module.exports) module.exports={csBuildPool,csSi
     pool.forEach(x=>{ const a=res.A.get(x.id); rows.push([x.sl,x.air,'"'+String(x.name).replace(/"/g,'""')+'"',x.comm,x.gm?'Y':'N',x.pwbd?'Y':'N',x.home||'',x.willing?'Y':'N',x.pref||'',a.cadre||'',TYPE_LABEL[a.type],a.cat,a.cycle??'']); });
     download(`cadre_simulation_${ST.svc}_${yearSel.value}.csv`, rows.map(r=>r.join(',')).join('\n'));
   }
-  function download(name,txt){ const b=new Blob([txt],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+  function download(name,txt){ window.rgSave(name,txt,'text/csv'); }
   $('csRun').addEventListener('click',()=>{ ST.csvPool=null; ST.sel=null; busy($('csRun'),true); setTimeout(()=>{ try{ runFull(); }catch(e){ $('csFullOut').innerHTML='<div class="panel cs-warn">Simulation error: '+esc(e.message)+'</div>'; console.error(e);} busy($('csRun'),false); },20); });
   $('csCsv').addEventListener('input',()=>{ ST.csvPool=null; });
 
@@ -3502,6 +3548,258 @@ if(typeof module!=='undefined'&&module.exports) module.exports={csBuildPool,csSi
       <div><div class="section-label" style="margin-top:0">Closest real cases from ${esc(u.home)}</div>${ex.length?`<table class="cs-mini"><thead><tr><th>Name</th><th>Batch</th><th>AIR</th><th>Cadre</th><th></th></tr></thead><tbody>${ex.map(d=>`<tr><td style="text-align:left">${esc(cleanName(d.name))}</td><td>${d.yr}</td><td>${d.rank}</td><td>${esc(d.cadre)}</td><td class="${d.io==='I'?'pass':''}">${d.io==='I'?'Insider':'Outsider'}</td></tr>`).join('')}</tbody></table>`:'<div class="mut">No officers from this home cadre near this rank.</div>'}</div></div>
       <p class="footnote">From the official cadre allocation lists. Allocation rules changed in 2017 (zone system) and again for CSE-2026, so treat these as context for the simulation above, not a forecast.</p></div>`;
   };
+})();
+
+</script>
+<script>
+/* ================= REGISTER ASSISTANT (chatbot) ================= */
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm=s=>String(s||'').toUpperCase().replace(/^(MR|MS|MRS|DR|KUM|SHRI|SMT)\.?\s+/,'').replace(/[^A-Z ]/g,' ').replace(/\s+/g,' ').trim();
+  const VALID=DATA.filter(d=>d.rank>0&&d.rank<=2000);
+  const CATS={GEN:'GEN',GENERAL:'GEN',UR:'GEN',OBC:'OBC',SC:'SC',ST:'ST',EWS:'EWS'};
+  const SVCS=SERVICES.slice();
+  const lc=s=>String(s||'').toLowerCase();
+  const findState=s=>{ s=lc(s).trim(); if(!s) return null; return (CS_STATES.find(([n])=>lc(n)===s)||CS_STATES.find(([n])=>lc(n).startsWith(s))||[])[0]||(lc('AGMUT')===s?'AGMUT':null); };
+  const findCadre=s=>{ s=lc(s).trim(); if(!s) return null; return CADRE_NAMES.find(c=>lc(c)===s)||CADRE_NAMES.find(c=>lc(c).startsWith(s))||null; };
+  const svcMatch=(d,s)=>{ if(!s) return true; s=String(s).toUpperCase().replace(/\s+/g,''); const v=(d.service||'').toUpperCase().replace(/\s+/g,''); return v===s||(s==='IRS'&&v.startsWith('IRS'))||(d.svcFull||'').toUpperCase().replace(/\s+/g,'')===s; };
+  const rec=d=>{ const o={batch:d.yr,air:d.rank,name:cleanName(d.name),category:d.comm}; if(d.pwbd) o.pwbd=d.pwbd; if(d.service) o.service=d.svcFull||d.service; if(d.prov) o.provisional=true; if(d.cadre){ o.cadre=d.cadre; if(d.home) o.home_state=d.home; if(d.io) o.insider=d.io==='I'; } if(Number.isFinite(d.ft)){ o.written=d.wt; o.interview=d.pt; o.final=d.ft; } return o; };
+  const quant=(a,q)=>{ if(!a.length) return null; const p=(a.length-1)*q,b=Math.floor(p); return a[b]+(a[Math.min(b+1,a.length-1)]-a[b])*(p-b); };
+
+  /* ---------------- data tools ---------------- */
+  const T={};
+  T.find_candidates=(q={})=>{
+    let r=VALID;
+    if(q.year) r=r.filter(d=>d.yr===+q.year);
+    if(q.year_from) r=r.filter(d=>d.yr>=+q.year_from); if(q.year_to) r=r.filter(d=>d.yr<=+q.year_to);
+    if(q.name){ const n=norm(q.name); const parts=n.split(' ').filter(Boolean); r=r.filter(d=>{ const dn=norm(d.name); return parts.every(p=>dn.includes(p)); }); }
+    if(q.rank_from) r=r.filter(d=>d.rank>=+q.rank_from); if(q.rank_to) r=r.filter(d=>d.rank<=+q.rank_to);
+    if(q.category){ const c=CATS[String(q.category).toUpperCase()]; if(c) r=r.filter(d=>d.comm===c); }
+    if(q.service) r=r.filter(d=>svcMatch(d,q.service));
+    if(q.cadre){ const c=findCadre(q.cadre); r=r.filter(d=>d.cadre===c); }
+    if(q.home_state){ const h=findState(q.home_state); r=r.filter(d=>d.home===h); }
+    if(q.insider!=null) r=r.filter(d=>d.io===(q.insider?'I':'O'));
+    if(q.pwbd) r=r.filter(d=>d.pwbd);
+    const sort=q.sort||'batch_desc';
+    r=[...r].sort(sort==='final_desc'?(a,b)=>(b.ft||0)-(a.ft||0):sort==='rank'?(a,b)=>a.rank-b.rank||b.yr-a.yr:(a,b)=>b.yr-a.yr||a.rank-b.rank);
+    const lim=Math.min(+q.limit||15,40);
+    return {total:r.length, showing:Math.min(lim,r.length), rows:r.slice(0,lim).map(rec)};
+  };
+  T.candidate_profile=({name})=>{
+    const n=norm(name); let keys=[...byName.keys()].filter(k=>norm(k)===n);
+    if(!keys.length) keys=[...byName.keys()].filter(k=>{ const kn=norm(k); return n.split(' ').every(p=>kn.includes(p)); }).slice(0,6);
+    if(!keys.length) return {found:0};
+    return {found:keys.length, people:keys.slice(0,5).map(k=>({name:cleanName(byName.get(k)[0].name), attempts:byName.get(k).map(rec)}))};
+  };
+  T.closing_ranks=({service='IAS',year,category})=>{
+    const ys=year?[+year]:YEARS.filter(y=>DATA.some(d=>d.yr===y&&svcMatch(d,service))).slice(-6);
+    const cats=category?[CATS[String(category).toUpperCase()]||category]:['GEN','EWS','OBC','SC','ST'];
+    return {service, note:'Last (highest) AIR allotted this service per category, excluding PwBD.', years:ys.map(y=>{ const o={batch:y}; cats.forEach(c=>{ let m=null; VALID.forEach(d=>{ if(d.yr===y&&d.comm===c&&!d.pwbd&&svcMatch(d,service)) m=Math.max(m||0,d.rank); }); o[c]=m; }); return o; })};
+  };
+  T.batch_stats=({year})=>{
+    const y=+year; const r=VALID.filter(d=>d.yr===y); if(!r.length) return {error:'No data for batch '+year+'. Batches: '+YEARS[0]+'–'+YEARS.at(-1)};
+    const by={}; r.forEach(d=>by[d.comm]=(by[d.comm]||0)+1);
+    const sv={}; r.forEach(d=>{ if(d.service) sv[d.service]=(sv[d.service]||0)+1; });
+    const sc=r.map(d=>d.ft).filter(Number.isFinite).sort((a,b)=>a-b);
+    const top=r.slice().sort((a,b)=>a.rank-b.rank).slice(0,5).map(rec);
+    return {batch:y,recommended:r.length,by_category:by,pwbd:r.filter(d=>d.pwbd).length,top_services:Object.entries(sv).sort((a,b)=>b[1]-a[1]).slice(0,8),
+      scores:sc.length?{air1_final:top[0].final,median_final:Math.round(quant(sc,.5)),lowest_final:sc[0],highest_final:sc.at(-1)}:'not published',top5:top,
+      note:y===2013?'CSE-2013 in this Register holds only IAS and IPS officers (from the cadre lists).':undefined};
+  };
+  T.cadre_stats=({service='IAS',year,cadre,home_state})=>{
+    let r=DATA.filter(d=>d.cadreSvc===String(service).toUpperCase());
+    if(year) r=r.filter(d=>d.yr===+year);
+    const c=cadre?findCadre(cadre):null, h=home_state?findState(home_state):null;
+    if(c) r=r.filter(d=>d.cadre===c); if(h) r=r.filter(d=>d.home===h);
+    const ins=r.filter(d=>d.io==='I').length, out=r.filter(d=>d.io==='O').length;
+    const cnt=k=>{ const o={}; r.forEach(d=>{ if(d[k]) o[d[k]]=(o[d[k]]||0)+1; }); return Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8); };
+    return {service,years:year?String(year):`${CADRE_YEARS[String(service).toUpperCase()]?.[0]}–${CADRE_YEARS[String(service).toUpperCase()]?.at(-1)}`,cadre:c||'all',home_state:h||'all',officers:r.length,insiders:ins,outsiders:out,
+      insider_rate:(ins+out)?Math.round(ins/(ins+out)*100)+'%':null, top_cadres:c?undefined:cnt('cadre'), top_home_states:h?undefined:cnt('home'),
+      examples:r.slice().sort((a,b)=>b.yr-a.yr||a.rank-b.rank).slice(0,8).map(rec)};
+  };
+  T.where_would_i_stand=({written,interview,total,category='GEN',target_service='IAS'})=>{
+    const tot=total!=null?+total:(+written||0)+(+interview||0); const cat=CATS[String(category).toUpperCase()]||'GEN';
+    const ys=YEARS.filter(y=>y>=2014&&VALID.filter(d=>d.yr===y&&Number.isFinite(d.ft)).length>50);
+    const last=(y,c,s)=>{ let m=null; VALID.forEach(d=>{ if(d.yr===y&&d.comm===c&&!d.pwbd&&Number.isFinite(d.ft)&&(!s||svcMatch(d,s))) m=m==null?d.ft:Math.min(m,d.ft); }); return m; };
+    const rows=ys.map(y=>{ const R=VALID.filter(d=>d.yr===y&&Number.isFinite(d.ft)); const air=1+R.filter(d=>d.ft>tot).length; const lc_=last(y,cat), lg=last(y,'GEN'); const rec_=lc_!=null&&tot>=Math.min(lc_,lg??lc_);
+      const pool=R.filter(d=>d.comm===cat&&d.service&&d.rank>=air).sort((a,b)=>a.rank-b.rank); const need=last(y,cat,target_service);
+      return {batch:y,predicted_air:air,recommended:rec_,last_category_score:lc_,likely_service:rec_&&pool[0]?pool[0].service:null,[target_service+'_needed']:need,[target_service+'_reached']:need!=null&&tot>=need}; });
+    return {total:tot,out_of:2025,category:cat,note:'Predicted AIR = 1 + candidates who scored more in that batch. Uses 2014–2025 published marks.',batches:rows};
+  };
+  T.home_cadre_history=({air,category='GEN',home_state,service='IAS'})=>{
+    const h=findState(home_state); if(!h) return {error:'Unknown home state'};
+    const hc=CS_STATE_TO_CADRE[h]; const homes=CS_STATES.filter(([s,c])=>c===hc).map(([s])=>s);
+    const span=Math.max(30,Math.round(+air*0.25)); const cat=CATS[String(category).toUpperCase()]||'GEN';
+    const pool=DATA.filter(d=>d.cadreSvc===String(service).toUpperCase()&&d.rank>=+air-span&&d.rank<=+air+span&&d.yr>=2017&&((cat==='GEN'||cat==='EWS')?(d.comm==='GEN'||d.comm==='EWS'):d.comm===cat));
+    const mine=pool.filter(d=>homes.includes(d.home)); const got=mine.filter(d=>d.io==='I').length;
+    const o={}; pool.filter(d=>!homes.includes(d.home)).forEach(d=>o[d.cadre]=(o[d.cadre]||0)+1);
+    return {service,home_cadre:hc,rank_window:`${Math.max(1,+air-span)}–${+air+span}`,since:2017,same_category_officers:pool.length,from_same_home_cadre:mine.length,got_home_cadre:got,
+      common_outsider_cadres:Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6),closest_cases:mine.sort((a,b)=>Math.abs(a.rank-air)-Math.abs(b.rank-air)).slice(0,6).map(rec)};
+  };
+  T.open_section=({section,name})=>{
+    const map={dashboard:'dashboard',explorer:'explorer',repeats:'repeats',prelims:'prelims',stand:'stand',tracker:'tracker',cadre:'cadre',map:'cadre',notes:'saved',saved:'saved'};
+    const v=map[lc(section)]; if(name){ const k=[...byName.keys()].find(k=>norm(k)===norm(name)); if(k){ openProfile(k); return {opened:'profile of '+cleanName(k)}; } return {error:'name not found'}; }
+    if(!v) return {error:'unknown section'}; document.querySelector(`.tab[data-view="${v}"]`).click(); if(lc(section)==='map') document.querySelector('#csSub div[data-p="map"]').click(); return {opened:v};
+  };
+
+  /* ---------------- tool specs for Claude ---------------- */
+  const S=(p,req)=>({type:'object',properties:p,required:req||[]});
+  const str={type:'string'}, num={type:'number'}, bool={type:'boolean'};
+  const TOOLS=[
+    ['find_candidates','Search the Register of UPSC CSE recommended candidates (batches 2005–2025). Filters combine. Returns total and up to `limit` rows with batch, AIR, name, category, service, cadre/home state/insider (IAS & IPS), marks (2014+).',S({name:str,year:num,year_from:num,year_to:num,rank_from:num,rank_to:num,category:{type:'string',description:'GEN, EWS, OBC, SC or ST'},service:{type:'string',description:'e.g. IAS, IPS, IFS, IRS (IT), IRS'},cadre:str,home_state:str,insider:bool,pwbd:bool,sort:{type:'string',enum:['batch_desc','rank','final_desc']},limit:num})],
+    ['candidate_profile','All recorded attempts of a candidate by name (rank, service, cadre, marks in each batch).',S({name:str},['name'])],
+    ['closing_ranks','Last AIR allotted a service per category (non-PwBD), for one batch or the last 6.',S({service:str,year:num,category:str})],
+    ['batch_stats','Summary of one batch: count, category split, top 5, scores, top services.',S({year:num},['year'])],
+    ['cadre_stats','Official IAS (2005–2024) / IPS (2006–2024) cadre allocations: counts, insider rate, top cadres or home states, examples. Filter by year, cadre, home_state.',S({service:{type:'string',enum:['IAS','IPS']},year:num,cadre:str,home_state:str})],
+    ['where_would_i_stand','Place a mark total (written out of 1750 + interview out of 275, or total out of 2025) in every batch 2014–2025: predicted AIR, recommended?, likely service, marks needed for a target service.',S({written:num,interview:num,total:num,category:str,target_service:str})],
+    ['home_cadre_history','Real outcomes since CSE-2017 for officers near an AIR, same category and home state: how many got home cadre, common outsider cadres, closest cases.',S({air:num,category:str,home_state:str,service:{type:'string',enum:['IAS','IPS']}},['air','home_state'])],
+    ['open_section','Navigate the website for the user: section = dashboard, explorer, repeats, prelims, stand, tracker, cadre, map, notes; or give name to open that candidate\'s profile.',S({section:str,name:str})]
+  ].map(([name,description,inputSchema])=>({name,description,inputSchema,execute:async(input)=>{ const out=T[name](input||{}); return JSON.stringify(out).slice(0,12000); }}));
+  const SYSTEM=`You are the assistant inside "The UPSC CSE Register", a personal website of UPSC Civil Services Examination results (recommended candidates 2005–2025, services, official IAS/IPS cadre allocations, marks 2014–2025). Answer questions about this data, UPSC services, cadre allocation and exam preparation.
+Rules: For any fact about candidates, ranks, cut-offs, cadres or counts, call the tools — never guess numbers or names. If the tools return nothing, say the Register has no record. Note data limits when relevant (marks only 2012 and 2014–2025; cadre data IAS 2005–2024, IPS 2006–2024 and partly incomplete for some scanned years; CSE-2013 contains only IAS/IPS officers). The 2026 cadre policy (DoPT OM 23.01.2026) uses 4 rotating groups, insider cycles of 25, category exchange and a group-rotated outsider roster — the site's Cadre Simulation tab models it.
+Style: concise, friendly, plain English. Use short paragraphs, bullet lists, or a compact markdown table for lists of people or years (max ~12 rows). Bold key numbers. When useful, suggest which tab of the site to open, or use open_section.`;
+
+  /* ---------------- rendering ---------------- */
+  function md(t){
+    const lines=String(t).split('\n'); let html='', inList=false, tbl=[];
+    const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    const flushT=()=>{ if(!tbl.length) return; const rows=tbl.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+      html+=`<div class="cb-tw"><table class="cb-t"><thead><tr>${rows[0].map(c=>`<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(c=>`<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; tbl=[]; };
+    lines.forEach(l=>{
+      if(/^\s*\|.*\|\s*$/.test(l)){ if(inList){ html+='</ul>'; inList=false; } tbl.push(l.trim()); return; } flushT();
+      const m=l.match(/^\s*[-*•]\s+(.*)/); const n=l.match(/^\s*\d+[.)]\s+(.*)/);
+      if(m||n){ if(!inList){ html+='<ul>'; inList=true; } html+=`<li>${inline((m||n)[1])}</li>`; return; }
+      if(inList){ html+='</ul>'; inList=false; }
+      const h=l.match(/^#{1,4}\s+(.*)/); if(h){ html+=`<div class="cb-h">${inline(h[1])}</div>`; return; }
+      if(l.trim()) html+=`<p>${inline(l)}</p>`;
+    });
+    flushT(); if(inList) html+='</ul>'; return html;
+  }
+  const table=(cols,rows)=>`<div class="cb-tw"><table class="cb-t"><thead><tr>${cols.map(c=>`<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)??'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const btn=(label,act,arg)=>`<button class="cb-act" data-act="${act}" data-arg="${esc(arg||'')}">${esc(label)}</button>`;
+
+  /* ---------------- offline assistant ---------------- */
+  function offline(q){
+    const t=q.trim(), L=lc(t);
+    const yr=(t.match(/\b(20(?:0[5-9]|1\d|2[0-5]))\b/)||[])[1];
+    const rk=(t.match(/\b(?:air|rank)\s*(?:no\.?\s*|#\s*)?(\d{1,4})\b/i)||[])[1]||(/\btopper|first rank|rank one\b/i.test(t)?'1':null);
+    const svc=(t.match(/\b(IAS|IPS|IFS|IRS|IFoS)\b/i)||[])[1];
+    const cat=(t.match(/\b(general|gen|ur|obc|sc|st|ews)\b/i)||[])[1];
+    const marks=t.match(/(\d{3,4})\s*(?:marks|score|total|\/\s*2025)/i);
+    const wr=t.match(/written\s*(?:of|=|:)?\s*(\d{3})/i), iv=t.match(/(?:interview|personality|pt)\s*(?:of|=|:)?\s*(\d{2,3})/i);
+    const state=CS_STATES.map(s=>s[0]).concat(['AGMUT','Assam-Meghalaya','Manipur-Tripura']).sort((a,b)=>b.length-a.length).find(s=>L.includes(lc(s))||(s==='Odisha'&&L.includes('orissa')));
+    const CAT=cat?CATS[cat.toUpperCase()]:null;
+
+    if(/^(hi|hello|hey|help|what can you do)/i.test(t)) return {html:'<p>Ask me about the Register, for example:</p>'+chips(SUGGEST)};
+    // where would I stand
+    if(marks||(wr&&iv)||/where would i stand|my marks|predict.*rank/i.test(t)){
+      const args=marks?{total:+marks[1]}:{written:wr?+wr[1]:0,interview:iv?+iv[1]:0};
+      if(!marks&&!(wr&&iv)) return {html:'<p>Tell me your marks, e.g. <i>"written 820 interview 185 OBC"</i> or <i>"1000 marks general IAS"</i>.</p>'};
+      const r=T.where_would_i_stand({...args,category:CAT||'GEN',target_service:svc?svc.toUpperCase():'IAS'}); const ts=svc?svc.toUpperCase():'IAS';
+      const recN=r.batches.filter(b=>b.recommended).length, ok=r.batches.filter(b=>b[ts+'_reached']).length;
+      return {html:`<p>With a total of <b>${r.total}</b>/2025 as <b>${COMM_LABEL[r.category]}</b>, you'd have been recommended in <b>${recN} of ${r.batches.length}</b> batches and reached <b>${ts}</b> in <b>${ok}</b>.</p>`+
+        table([['Batch',b=>b.batch],['AIR',b=>b.predicted_air],['List?',b=>b.recommended?'✓':'✗'],['Likely',b=>esc(b.likely_service||'—')],[ts+' needs',b=>b[ts+'_needed']??'—']],r.batches.slice().reverse())+btn('Open Where Would I Stand','tab','stand')};
+    }
+    // cut-off / closing rank
+    if(/cut.?off|closing|last rank|lowest rank|till what rank|upto which rank/i.test(t)){
+      const r=T.closing_ranks({service:svc?svc.toUpperCase():'IAS',year:yr,category:CAT});
+      const cs=CAT?[CAT]:['GEN','EWS','OBC','SC','ST'];
+      return {html:`<p>Last AIR allotted <b>${esc(r.service)}</b> (non-PwBD):</p>`+table([['Batch',y=>y.batch],...cs.map(c=>[COMM_LABEL[c],y=>y[c]??'—'])],r.years.slice().reverse())+'<p class="cb-mut">These are allotment closing ranks from the Register, not official UPSC cut-off marks.</p>'};
+    }
+    // batch stats
+    if(yr&&!rk&&/stats|summary|overview|how many|batch|result/i.test(t)&&!state){
+      const r=T.batch_stats({year:yr}); if(r.error) return {html:`<p>${esc(r.error)}</p>`};
+      return {html:`<p><b>CSE-${r.batch}</b>: <b>${r.recommended}</b> recommended · ${Object.entries(r.by_category).map(([k,v])=>`${COMM_LABEL[k]} ${v}`).join(' · ')} · PwBD ${r.pwbd}.</p>`+(typeof r.scores==='object'?`<p>AIR 1 scored <b>${r.scores.air1_final}</b>; median <b>${r.scores.median_final}</b>; lowest ${r.scores.lowest_final}.</p>`:'')+
+        table([['AIR',d=>d.air],['Name',d=>esc(d.name)],['Cat',d=>d.category],['Service',d=>esc(d.service||'—')],['Final',d=>d.final??'—']],r.top5)+(r.note?`<p class="cb-mut">${esc(r.note)}</p>`:'')};
+    }
+    // cadre / home state questions
+    if(state&&/cadre|insider|outsider|home|from|allot|got|officers|how many/i.test(t)){
+      const sv=svc&&/ips/i.test(svc)?'IPS':'IAS'; const asCadre=/cadre|allot|posted|went to|got .* cadre/i.test(t)&&!/from|home state/i.test(t);
+      if(rk&&!yr){ const r=T.home_cadre_history({air:+rk,category:CAT||'GEN',home_state:state,service:sv}); if(r.error) return {html:`<p>${esc(r.error)}</p>`};
+        return {html:`<p>Since CSE-2017, <b>${r.same_category_officers}</b> ${sv} officers in your category were ranked ${r.rank_window}; <b>${r.from_same_home_cadre}</b> were from ${esc(r.home_cadre)} and <b>${r.got_home_cadre}</b> got their home cadre.</p>`+(r.common_outsider_cadres.length?`<p>Common outsider cadres: ${r.common_outsider_cadres.map(([c,n])=>esc(c)+' ('+n+')').join(', ')}.</p>`:'')+(r.closest_cases.length?table([['Batch',d=>d.batch],['AIR',d=>d.air],['Name',d=>esc(d.name)],['Cadre',d=>esc(d.cadre)]],r.closest_cases):'')+btn('Open Cadre Simulation','tab','cadre')}; }
+      const args={service:sv,year:yr}; if(asCadre) args.cadre=state; else args.home_state=state;
+      const r=T.cadre_stats(args);
+      return {html:`<p><b>${esc(sv)}</b> ${asCadre?'cadre '+esc(r.cadre):'officers from '+esc(r.home_state)}, ${esc(r.years)}: <b>${r.officers}</b> officers · insiders ${r.insiders} · outsiders ${r.outsiders}${r.insider_rate?' · insider rate <b>'+r.insider_rate+'</b>':''}.</p>`+
+        (r.top_home_states?`<p>Came from: ${r.top_home_states.slice(0,5).map(([c,n])=>esc(c)+' ('+n+')').join(', ')}.</p>`:'')+(r.top_cadres?`<p>Allotted to: ${r.top_cadres.slice(0,5).map(([c,n])=>esc(c)+' ('+n+')').join(', ')}.</p>`:'')+
+        table([['Batch',d=>d.batch],['AIR',d=>d.air],['Name',d=>esc(d.name)],['Cadre',d=>esc(d.cadre||'')],['Home',d=>esc(d.home_state||'')]],r.examples)+btn('Open India cadre map','tab','map')};
+    }
+    // specific rank in a year
+    if(rk){
+      const r=T.find_candidates({year:yr,rank_from:+rk,rank_to:+rk,limit:25});
+      if(!r.total) return {html:`<p>No AIR ${esc(rk)} found${yr?' in '+esc(yr):''}.</p>`};
+      return {html:`<p>${yr?`AIR <b>${esc(rk)}</b> in CSE-${esc(yr)}:`:`AIR <b>${esc(rk)}</b> across batches:`}</p>`+table([['Batch',d=>d.batch],['Name',d=>`<a href="#" data-act="profile" data-arg="${esc(d.name)}">${esc(d.name)}</a>`],['Cat',d=>d.category],['Service',d=>esc(d.service||'—')],['Cadre',d=>esc(d.cadre||'—')],['Final',d=>d.final??'—']],r.rows)};
+    }
+    // service list in year
+    if(svc&&yr){ const r=T.find_candidates({year:yr,service:svc,category:CAT,sort:'rank',limit:20});
+      return {html:`<p><b>${r.total}</b> ${esc(svc.toUpperCase())}${CAT?' '+COMM_LABEL[CAT]:''} in CSE-${esc(yr)}. Top ${r.showing}:</p>`+table([['AIR',d=>d.air],['Name',d=>`<a href="#" data-act="profile" data-arg="${esc(d.name)}">${esc(d.name)}</a>`],['Cat',d=>d.category],['Cadre',d=>esc(d.cadre||'—')]],r.rows)}; }
+    // name search
+    const nameQ=t.replace(/\b(who is|who's|tell me about|details of|profile of|search|find|show|about|candidate|cadre of|rank of|of|the|ias|ips|ifs|officer)\b/gi,' ').replace(/[^A-Za-z .]/g,' ').trim();
+    if(nameQ.length>=3){
+      const p=T.candidate_profile({name:nameQ});
+      if(p.found){ return {html:p.people.map(pp=>`<div class="cb-card"><b>${esc(pp.name)}</b>`+table([['Batch',d=>d.batch],['AIR',d=>d.air],['Cat',d=>d.category],['Service',d=>esc(d.service||'—')],['Cadre',d=>d.cadre?esc(d.cadre)+(d.insider!=null?(d.insider?' · insider':' · outsider'):''):'—'],['Final',d=>d.final??'—']],pp.attempts)+btn('Open profile','profile',pp.name)+'</div>').join('')+(p.found>5?`<p class="cb-mut">+${p.found-5} more matches — try the full name.</p>`:'')}; }
+    }
+    return {html:`<p>I couldn't work that out offline. Try one of these${AI?'':' (AI answers work when the site is opened from your Claude artifact link)'}:</p>`+chips(SUGGEST)};
+  }
+
+  /* ---------------- AI mode ---------------- */
+  let AI=null, busy=false, ctrl=null; const HIST=[];
+  window.claude && window.claude.use && window.claude.use('sample').then(s=>{ if(s){ AI=s; setMode(); } }).catch(()=>{});
+  async function askAI(q){
+    HIST.push({role:'user',content:q});
+    const msgs=HIST.slice(-12).map((m,i,a)=>i===0?{role:m.role,content:(m.role==='user'?SYSTEM+'\n\n---\nUser: ':'')+m.content}:m);
+    if(msgs[0].role!=='user') msgs.shift();
+    const bub=addMsg('bot','<div class="cb-typing"><i></i><i></i><i></i></div>');
+    ctrl=new AbortController();
+    try{
+      const r=await AI(msgs,{tools:TOOLS,cache:false,signal:ctrl.signal,modelTier:'default',onText:({text})=>{ bub.innerHTML=md(text||'Thinking…'); scroll(); }});
+      bub.innerHTML=md(r.text||'(no answer)'); HIST.push({role:'assistant',content:r.text||''});
+    }catch(e){
+      HIST.pop();
+      if(e&&e.code==='not_granted'){ AI=null; setMode(); const o=offline(q); bub.innerHTML=o.html; }
+      else if(e&&e.name==='AbortError') bub.innerHTML='<p class="cb-mut">Stopped.</p>';
+      else { const o=offline(q); bub.innerHTML=`<p class="cb-mut">${e&&e.code==='rate_limited'?'AI is busy — answered offline instead.':'AI unavailable — answered offline instead.'}</p>`+o.html; }
+    }
+    ctrl=null; bind(bub); scroll();
+  }
+
+  /* ---------------- UI ---------------- */
+  const SUGGEST=['Who was AIR 1 in 2019?','IAS closing ranks for OBC','Where would I stand with 1000 marks as OBC?','How many IAS officers from Telangana got home cadre?','CSE 2024 batch summary','Durishetty Anudeep'];
+  const chips=a=>`<div class="cb-chips">${a.map(s=>`<button class="cb-chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
+  document.body.insertAdjacentHTML('beforeend',`
+    <button class="cb-fab" id="cbFab" title="Ask the Register"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.2" fill="currentColor"/><circle cx="12" cy="10.5" r="1.2" fill="currentColor"/><circle cx="15" cy="10.5" r="1.2" fill="currentColor"/></svg><span>Ask</span></button>
+    <div class="cb-panel" id="cbPanel" role="dialog" aria-label="Register assistant">
+      <div class="cb-head"><div><div class="cb-k">Register assistant</div><b>Ask about ranks, cadres &amp; marks</b></div><span class="cb-mode" id="cbMode">Offline</span><button class="cb-x" id="cbClear" title="New chat">&#8635;</button><button class="cb-x" id="cbClose" title="Close">&times;</button></div>
+      <div class="cb-body" id="cbBody"></div>
+      <form class="cb-in" id="cbForm"><textarea id="cbText" rows="1" placeholder="e.g. Who got Telangana cadre in 2023?"></textarea><button type="submit" id="cbSend" title="Send">&#10148;</button></form>
+    </div>`);
+  const body=$('cbBody');
+  function setMode(){ const m=$('cbMode'); m.textContent=AI?'AI':'Offline'; m.className='cb-mode'+(AI?' ai':''); m.title=AI?'Answers by Claude using this site\'s data':'Built-in answers from the Register data. Open the site from your Claude artifact link for AI answers.'; }
+  function scroll(){ body.scrollTop=body.scrollHeight; }
+  function addMsg(who,html){ const d=document.createElement('div'); d.className='cb-m '+who; d.innerHTML=html; body.appendChild(d); bind(d); scroll(); return d; }
+  function bind(el){
+    el.querySelectorAll('.cb-chip').forEach(b=>b.onclick=()=>send(b.dataset.q));
+    el.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const a=b.dataset.act, v=b.dataset.arg;
+      if(a==='profile') T.open_section({name:v}); if(a==='tab') T.open_section({section:v}); });
+  }
+  function welcome(){ body.innerHTML=''; addMsg('bot',`<p>Hi${''}! I can look things up in your Register: toppers, cut-off ranks, services, <b>official IAS/IPS cadres</b>, home-cadre chances and where your marks would place you.</p>`+chips(SUGGEST)); }
+  async function send(q){
+    q=(q||'').trim(); if(!q||busy) return; busy=true; $('cbText').value=''; grow();
+    addMsg('user',`<p>${esc(q)}</p>`);
+    if(AI) await askAI(q);
+    else { const b=addMsg('bot','<div class="cb-typing"><i></i><i></i><i></i></div>'); await new Promise(r=>setTimeout(r,250)); try{ b.innerHTML=offline(q).html; }catch(e){ b.innerHTML='<p>Sorry — something went wrong with that question.</p>'; console.error(e); } bind(b); scroll(); }
+    busy=false;
+  }
+  const grow=()=>{ const t=$('cbText'); t.style.height='auto'; t.style.height=Math.min(120,t.scrollHeight)+'px'; };
+  $('cbText').addEventListener('input',grow);
+  $('cbText').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); send($('cbText').value); } });
+  $('cbForm').addEventListener('submit',e=>{ e.preventDefault(); send($('cbText').value); });
+  $('cbFab').addEventListener('click',()=>{ if(!AI&&window.claude&&window.claude.use) window.claude.use('sample').then(x=>{ if(x){ AI=x; setMode(); } }).catch(()=>{}); const p=$('cbPanel'); p.classList.toggle('open'); if(p.classList.contains('open')){ if(!body.children.length) welcome(); setTimeout(()=>$('cbText').focus(),50); } });
+  $('cbClose').addEventListener('click',()=>$('cbPanel').classList.remove('open'));
+  $('cbClear').addEventListener('click',()=>{ if(ctrl) ctrl.abort(); HIST.length=0; welcome(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('cbPanel').classList.remove('open'); });
+  setMode();
+  window.RegisterAssistant={tools:T,offline,send};
 })();
 
 </script>
