@@ -886,6 +886,10 @@
 .tk-radar{width:100%; max-width:440px; height:auto; display:block; margin:0 auto; overflow:visible;}
   .tk-radar text{font-family:'Inter',sans-serif; font-size:12px; fill:var(--muted);}
   .tk-rnote{margin:0; font-size:13px; color:var(--muted); text-align:center;} .tk-rnote b{color:var(--ink);}
+.tk-hours{display:grid; grid-template-columns:44px minmax(0,1fr); gap:6px 8px; align-items:center;}
+  .tk-hours .l{font-size:12px; color:var(--muted); font-weight:600;}
+  .tk-hours > div{display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:2px;} .tk-hours > div > span{height:26px; border-radius:3px;}
+  .tk-hours .ax{display:flex !important; justify-content:space-between; font-size:11px; color:var(--muted);} .tk-hours .ax span{height:auto !important;}
   @media (max-width:720px){ .tk-kpis{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .tk-kpis > :first-child{grid-column:1/-1;} .tk-k{padding:13px 14px;} .tk-title h2{font-size:26px;} .tk-tabs button{padding:10px 12px; font-size:14px;} .tk-k b{font-size:24px;} .tk-card{padding:16px;} .tk-target b{font-size:21px;} .tk-heat-g{grid-template-rows:repeat(7,11px); gap:2px;} .tk-heat-d{grid-template-rows:repeat(7,11px); gap:2px; font-size:9px; line-height:11px;} .tk-heat-m{padding-left:28px;} }
 </style>
 </head>
@@ -1355,7 +1359,7 @@
         <label>Revision time before Prelims<select id="tkBuf"><option value="0">None</option><option value="28">4 weeks</option><option value="42">6 weeks</option><option value="56">8 weeks</option></select></label>
         <label class="chk"><input type="checkbox" id="tkAuto"> Refresh every 5 minutes</label>
         <button type="submit" class="tk-btn">Save &amp; sync</button>
-        <p class="tk-note">The sheet must be shared as <b>Anyone with the link &rarr; Viewer</b>. The tracker reads the <b>Daily_Class_Log</b> and <b>Class_Tracker</b> tabs, so keep those tab names and column headings.</p>
+        <p class="tk-note">The sheet must be shared as <b>Anyone with the link &rarr; Viewer</b>. The tracker reads the <b>Daily_Class_Log</b>, <b>Class_Tracker</b> and (for My day) <b>Phone_Log</b> tabs, so keep those tab names and column headings.</p>
       </form>
 
       <nav class="tk-tabs" id="tkTabs" aria-label="Tracker sections">
@@ -1363,12 +1367,14 @@
         <button type="button" data-p="pace">Pace</button>
         <button type="button" data-p="ready">Readiness</button>
         <button type="button" data-p="ins">Insights</button>
+        <button type="button" data-p="day">My day</button>
       </nav>
 
       <div class="tk-pane on" id="tkP-dash"></div>
       <div class="tk-pane" id="tkP-pace"></div>
       <div class="tk-pane" id="tkP-ready"></div>
       <div class="tk-pane" id="tkP-ins"></div>
+      <div class="tk-pane" id="tkP-day"></div>
     </div>
   </div>
 
@@ -2666,7 +2672,7 @@ window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject
   function sheetId(u){ const m=String(u||'').match(/\/d\/([\w-]{20,})/); return m?m[1]:null; }
   async function getTab(id,name,range){
     const base='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(name);
-    const tries=[base+'&range='+range+'&headers=1', base];
+    const tries=range?[base+'&range='+range+'&headers=1', base]:[base+'&headers=1', base];
     let last;
     for(const u of tries){
       try{ const r=await fetch(u+'&_='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
@@ -2680,17 +2686,17 @@ window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject
     if(!id){ pill('err','Add your Google Sheet link under "Sheet & dates".'); return; }
     busy=true; pill('', 'Syncing with your sheet…');
     try{
-      const [lt,mt]=await Promise.all([getTab(id,'Daily_Class_Log','B6:N3000'), getTab(id,'Class_Tracker','A4:N80')]);
+      const [lt,mt,ph]=await Promise.all([getTab(id,'Daily_Class_Log','B6:N3000'), getTab(id,'Class_Tracker','A4:N80'), getPhone(id).catch(()=>null)]);
       const log=parseLog(lt), mods=parseMods(mt);
       if(!mods.length) throw new Error('no modules');
-      data={log,mods}; src='live'; syncedAt=Date.now();
-      sv('tk_cache',{lt,mt,at:syncedAt});
+      data={log,mods,phone:ph?ph.p:null}; src='live'; syncedAt=Date.now();
+      sv('tk_cache',{lt,mt,pt:ph?ph.t:'',at:syncedAt});
       render();
     }catch(e){
       const c=ld('tk_cache',null);
-      if(c&&!data){ data={log:parseLog(c.lt),mods:parseMods(c.mt)}; src='cache'; syncedAt=c.at; render(); }
+      if(c&&!data){ data={log:parseLog(c.lt),mods:parseMods(c.mt),phone:c.pt?parsePhone(c.pt):null}; src='cache'; syncedAt=c.at; render(); }
       else if(!data&&SNAP){ data={log:parseLog(SNAP.log),mods:parseMods(SNAP.mods)}; src='snap'; syncedAt=new Date(SNAP.at).getTime(); render(); }
-      else if(!data){ ['dash','pace','ready','ins'].forEach(p=>$('tkP-'+p).innerHTML='<div class="tk-empty">Could not read your sheet. Check the link, and share it as &ldquo;Anyone with the link &rarr; Viewer&rdquo;.</div>'); }
+      else if(!data){ ['dash','pace','ready','ins','day'].forEach(p=>$('tkP-'+p).innerHTML='<div class="tk-empty">Could not read your sheet. Check the link, and share it as &ldquo;Anyone with the link &rarr; Viewer&rdquo;.</div>'); }
       if(src!=='live') pillFail();
       else pill('warn','Could not refresh just now · showing data from '+ago(syncedAt));
     }finally{ busy=false; updPill(); }
@@ -2766,7 +2772,7 @@ window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject
   /* ---------- render ---------- */
   function render(){
     if(!data) return; const S=compute();
-    renderDash(S); renderPace(S); renderReady(S); renderIns(S);
+    renderDash(S); renderPace(S); renderReady(S); renderIns(S); renderDay(S);
     if(src!=='live') pillFail(); else updPill();
   }
   const k=(lab,val,sub,cls)=>`<div class="tk-k${cls&&cls.card?' '+cls.card:''}"><span>${lab}</span><b class="${cls&&cls.b||''}">${val}</b>${sub?`<span>${sub}</span>`:''}</div>`;
@@ -2945,6 +2951,133 @@ window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject
     h+=`<div class="tk-row"><div class="tk-icol"><h3 style="color:var(--maroon)">Needs attention</h3>${bad.length?card(bad,''):'<div class="tk-empty">Nothing urgent. Keep the pace.</div>'}</div>
       <div class="tk-icol"><h3 style="color:var(--good)">Going well</h3>${card(good,'g')||'<div class="tk-empty">Log a few more days to see what’s working.</div>'}${fix.length?`<h3 style="color:var(--gold);margin-top:8px">Check your sheet</h3>${card(fix,'c')}`:''}</div></div>`;
     $('tkP-ins').innerHTML=h;
+  }
+
+
+  /* ---------- phone log (iPhone Shortcuts → Google Form → sheet) ---------- */
+  const PHONE_TABS=['Phone_Log','Phone Log','Form Responses 1','Form responses 1'];
+  const CAP_APP=90, CAP_STUDY=360;
+  async function getPhone(id){
+    for(const name of PHONE_TABS){
+      try{ const t=await getTab(id,name,''); const p=parsePhone(t); if(p) return {t,p}; }catch(e){}
+    }
+    return null;
+  }
+  function pdt(s,dayFirst){ s=String(s||'').trim(); let m;
+    if(m=s.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+)(?:,(\d+))?)?/)) return new Date(+m[1],+m[2],+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+    if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/)) return new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));
+    if(m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})[ ,T]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?/)){
+      let a=+m[1],b=+m[2],h=+m[4]; if(m[7]){ const pm=/p/i.test(m[7]); if(pm&&h<12) h+=12; if(!pm&&h===12) h=0; }
+      const d=dayFirst?a:b, mo=dayFirst?b:a; if(mo<1||mo>12||d<1||d>31) return null;
+      return new Date(+m[3],mo-1,d,h,+m[5],+(m[6]||0)); }
+    return null; }
+  function parsePhone(t){
+    const rows=parseCSV(t); let hi=-1, ce=-1, ca=-1, ct=-1;
+    for(let i=0;i<Math.min(rows.length,5);i++){ const r=rows[i].map(c=>String(c).trim());
+      const e=r.findIndex(c=>/^event$/i.test(c)), a=r.findIndex(c=>/^app$/i.test(c));
+      if(e>=0&&a>=0){ hi=i; ce=e; ca=a; ct=r.findIndex(c=>/time|date/i.test(c)); if(ct<0) ct=0; break; } }
+    if(hi<0) return null;
+    const raw=rows.slice(hi+1).filter(r=>r[ct]&&r[ce]);
+    // decide day/month order from the data itself
+    let df=true; const firsts=raw.map(r=>String(r[ct]).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-]\d{4}/)).filter(Boolean);
+    if(firsts.some(m=>+m[2]>12)) df=false; else if(firsts.some(m=>+m[1]>12)) df=true;
+    else if(firsts.length){ const now=Date.now(), score=f=>{ let s=0; raw.forEach(r=>{ const d=pdt(r[ct],f); if(d) s+=d.getTime()>now+864e5?1e12:Math.abs(now-d.getTime()); }); return s; }; df=score(true)<=score(false); }
+    const ev=[];
+    raw.forEach(r=>{ const d=pdt(r[ct],df); if(!d) return; const e=String(r[ce]).trim().toLowerCase(), app=String(r[ca]).trim();
+      if(!app||/^test$/i.test(app)) return;
+      const kind=/^(open|opened|on|start)$/.test(e)?'s':/^(close|closed|off|stop|end)$/.test(e)?'e':null; if(!kind) return;
+      ev.push({t:d,k:kind,app:app.charAt(0).toUpperCase()+app.slice(1)}); });
+    ev.sort((a,b)=>a.t-b.t);
+    return ev;
+  }
+  function sessionsOf(ev){
+    const pend={}, out=[]; let orphan=0;
+    ev.forEach(x=>{ const key=x.app.toLowerCase();
+      if(x.k==='s'){ if(pend[key]) orphan++; pend[key]=x; }
+      else{ const p=pend[key]; if(!p){ orphan++; return; } delete pend[key];
+        const study=/study/i.test(x.app), cap=study?CAP_STUDY:CAP_APP;
+        let min=(x.t-p.t)/60000; if(min<0) return; const capped=min>cap; if(capped) min=cap;
+        out.push({app:p.app, s:p.t, e:x.t, min, study, capped}); } });
+    return {list:out, orphan, open:Object.keys(pend).length};
+  }
+  const APPCOL=['#8c2f39','#b88a2e','#5b7fa6','#7b5ea7','#2f8f8a','#c2673a','#4f6b3a','#9a4f7a'];
+  function computeDay(S){
+    const ev=data.phone; if(!ev||!ev.length) return null;
+    const ss=sessionsOf(ev), apps=ss.list.filter(x=>!x.study), study=ss.list.filter(x=>x.study);
+    const today=S.today, first=day0(ev[0].t);
+    const totals={}; apps.forEach(x=>totals[x.app]=(totals[x.app]||0)+x.min);
+    const order=Object.keys(totals).sort((a,b)=>totals[b]-totals[a]); const col={}; order.forEach((a,i)=>col[a]=APPCOL[i%APPCOL.length]);
+    const dayKey=d=>key(day0(d));
+    const ndays=Math.min(14,diff(today,first)+1), days=[];
+    const hpc=S.hpc||3;
+    for(let i=ndays-1;i>=0;i--){ const d=addD(today,-i), k=key(d);
+      const per={}; apps.filter(x=>dayKey(x.s)===k).forEach(x=>per[x.app]=(per[x.app]||0)+x.min);
+      const opens=ev.filter(x=>x.k==='s'&&!/study/i.test(x.app)&&dayKey(x.t)===k).length;
+      const stMin=study.filter(x=>dayKey(x.s)===k).reduce((a,x)=>a+x.min,0);
+      const cls=S.byDay[k]||0;
+      days.push({d,k,per,phone:Object.values(per).reduce((a,b)=>a+b,0),opens,study:stMin||(study.length?0:cls*hpc*60),cls}); }
+    const studySrc=study.length?'focus':'log';
+    const T=days[days.length-1], last7=days.slice(-7), avg7=last7.reduce((a,x)=>a+x.phone,0)/last7.length;
+    const appRows=order.map(a=>{ const s7=apps.filter(x=>x.app===a&&diff(today,x.s)<7);
+      const tod=apps.filter(x=>x.app===a&&dayKey(x.s)===T.k);
+      return {a,col:col[a],today:tod.reduce((s,x)=>s+x.min,0),avg:s7.reduce((s,x)=>s+x.min,0)/Math.min(7,ndays),opens:s7.length/Math.min(7,ndays),sess:s7.length?s7.reduce((s,x)=>s+x.min,0)/s7.length:0}; });
+    // minutes by hour, last 7 days
+    const hours=Array.from({length:24},()=>({p:0,s:0}));
+    const spread=(x,f)=>{ let t=new Date(x.s), end=new Date(x.s.getTime()+x.min*60000); while(t<end){ const nx=new Date(t); nx.setMinutes(60,0,0); const stop=nx<end?nx:end; hours[t.getHours()][f]+=(stop-t)/60000; t=stop; } };
+    apps.filter(x=>diff(today,x.s)<7).forEach(x=>spread(x,'p'));
+    study.filter(x=>diff(today,x.s)<7).forEach(x=>spread(x,'s'));
+    const longest=apps.filter(x=>dayKey(x.s)===T.k).sort((a,b)=>b.min-a.min)[0];
+    // phone vs classes
+    const full=days.filter(x=>x.k!==T.k); let rel=null;
+    if(full.length>=6){ const sorted=full.map(x=>x.phone).sort((a,b)=>a-b), med=sorted[Math.floor(sorted.length/2)];
+      const hiD=full.filter(x=>x.phone>med), loD=full.filter(x=>x.phone<=med);
+      if(hiD.length&&loD.length) rel={med, hi:hiD.reduce((a,x)=>a+x.cls,0)/hiD.length, lo:loD.reduce((a,x)=>a+x.cls,0)/loD.length, hiPh:hiD.reduce((a,x)=>a+x.phone,0)/hiD.length, loPh:loD.reduce((a,x)=>a+x.phone,0)/loD.length}; }
+    return {ev,ss,days,T,avg7,appRows,col,order,hours,longest,studySrc,rel,first,capped:ss.list.filter(x=>x.capped).length};
+  }
+  const hm=m=>{ m=Math.round(m); if(m<60) return m+' min'; const h=Math.floor(m/60), r=m%60; return h+' h'+(r?' '+r+' min':''); };
+  function renderDay(S){
+    const D=computeDay(S), el=$('tkP-day');
+    if(!D){ el.innerHTML=`<div class="tk-empty" style="text-align:left;line-height:1.6"><b style="color:var(--navy);font-size:16px">No phone data yet</b><br>${src==='live'?'This tab reads the <b>Phone_Log</b> tab of your sheet (the Google Form&rsquo;s responses). Once your iPhone automations have logged a few app opens and closes, they&rsquo;ll show up here.':'Phone data is read live from your sheet, so it only appears when the page can reach Google Sheets (the downloaded file or a hosted copy).'}</div>`; return; }
+    const T=D.T, maxDay=Math.max(60,...D.days.map(x=>Math.max(x.phone,x.study)));
+    let h=`<section class="tk-kpis">
+      ${k('Phone today · tracked apps', hm(T.phone), T.opens+' opens'+(D.longest?' · longest '+hm(D.longest.min)+' on '+esc(D.longest.app):''), {card:'dark'})}
+      ${k('Daily average · last 7 days', hm(D.avg7), D.avg7>T.phone?'Today is below your average':'Today is above your average', {b:T.phone>D.avg7?'bad':''})}
+      ${k(D.studySrc==='focus'?'Study today · Study Focus':'Study today · from class log', hm(T.study), D.studySrc==='focus'?'Timed by your Study Focus':plural(T.cls,'class')+' logged')}
+      ${k('Study vs phone today', T.phone?(Math.round(T.study/T.phone*10)/10)+'×':'—', T.study>=T.phone?'More study than phone':'More phone than study', {b:T.study>=T.phone?'ok':'bad'})}
+    </section>`;
+    // stacked bars
+    const W=1200,H=300,x0=50,x1=1180,y0=250,yT=20,n=D.days.length,bw=Math.min(34,(x1-x0)/n/2.6),Y=v=>y0-(y0-yT)*v/maxDay;
+    let g=''; const step=maxDay>360?120:60;
+    for(let v=0;v<=maxDay;v+=step) g+=`<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="var(--line-soft)"/><text x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v/60}h</text>`;
+    D.days.forEach((dd,i)=>{ const cx=x0+(x1-x0)*(i+0.5)/n; let yy=y0;
+      D.order.forEach(a=>{ const m=dd.per[a]||0; if(!m) return; const hh=y0-Y(m); g+=`<rect x="${(cx-bw-2).toFixed(1)}" y="${(yy-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" fill="${D.col[a]}"><title>${esc(a)}: ${hm(m)} on ${fmtS(dd.d)}</title></rect>`; yy-=hh; });
+      const sh=y0-Y(dd.study); if(sh>0) g+=`<rect x="${(cx+2).toFixed(1)}" y="${(y0-sh).toFixed(1)}" width="${bw}" height="${sh.toFixed(1)}" fill="var(--navy)" opacity=".85"><title>Study: ${hm(dd.study)} on ${fmtS(dd.d)}</title></rect>`;
+      g+=`<text x="${cx}" y="${H-28}" text-anchor="middle">${dd.d.toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)}</text><text x="${cx}" y="${H-12}" text-anchor="middle">${dd.d.getDate()}</text>`; });
+    h+=`<div class="tk-card"><div class="tk-ch"><h3>Where my day goes</h3><div class="tk-legend">${D.order.map(a=>`<span><i style="height:10px;background:${D.col[a]};border-radius:2px"></i>${esc(a)}</span>`).join('')}<span><i style="height:10px;background:var(--navy);border-radius:2px"></i>Study</span></div></div>
+      <div style="overflow-x:auto"><svg class="tk-svg" style="min-width:${Math.max(640,n*70)}px;aspect-ratio:${W}/${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Phone minutes by app and study time for the last ${n} days">${g}</svg></div>
+      <span style="font-size:12.5px;color:var(--muted)">Left bar: phone time in tracked apps, stacked by app. Right bar: study${D.studySrc==='focus'?' (Study Focus)':' (classes logged × '+(Math.round(S.hpc*10)/10)+' h)'}.</span></div>`;
+    // apps table + hours
+    h+=`<div class="tk-row"><div class="tk-card grow"><h3>Apps</h3><div style="overflow-x:auto"><table class="tk-t"><thead><tr><th scope="col" style="width:28%">App</th><th scope="col" style="width:16%">Today</th><th scope="col" style="width:20%">Avg / day (7 d)</th><th scope="col" style="width:18%">Opens / day</th><th scope="col" style="width:18%">Avg session</th></tr></thead><tbody>`;
+    D.appRows.forEach(r=>{ h+=`<tr><th scope="row"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r.col};margin-right:8px"></span>${esc(r.a)}</th><td>${hm(r.today)}</td><td><b>${hm(r.avg)}</b></td><td>${Math.round(r.opens*10)/10}</td><td>${hm(r.sess)}</td></tr>`; });
+    h+=`</tbody></table></div></div><div class="tk-card" style="flex:1 1 380px"><h3>Hour by hour · last 7 days</h3>${hourStrip(D)}</div></div>`;
+    // insights
+    const notes=[];
+    if(D.rel){ const better=D.rel.lo>D.rel.hi; notes.push([better?'g':'',`On days with more than ${hm(D.rel.med)} of phone time you averaged ${r2(D.rel.hi)} classes a day; on lighter days, ${r2(D.rel.lo)}.`, better?'Less phone time lines up with more classes for you.':'So far phone time isn’t cutting into your classes.']); }
+    else notes.push(['c','The phone-vs-classes comparison needs about a week of data.',`Logging since ${fmtS(D.first)}.`]);
+    const top=D.appRows[0]; if(top&&top.avg>0) notes.push(['',`${esc(top.a)} takes the most time: ${hm(top.avg)} a day.`,`That is about ${hm(top.avg*7)} a week — roughly ${Math.round(top.avg*7/60/(S.hpc||3)*10)/10} classes’ worth.`]);
+    const pk=D.hours.map((x,i)=>({i,p:x.p})).sort((a,b)=>b.p-a.p)[0]; if(pk&&pk.p>0) notes.push(['',`Your phone peaks between ${pk.i}:00 and ${(pk.i+1)%24}:00.`,'A Study Focus in that hour would protect it.']);
+    if(D.studySrc==='log') notes.push(['c','Study time here comes from your class log.','Turn on a Study Focus when you study, with the on|Study and off|Study automations, to time it exactly.']);
+    if(D.ss.orphan||D.capped) notes.push(['c','Some events were left unpaired or capped.',`${D.ss.orphan===1?'1 open or close':D.ss.orphan+' opens or closes'} had no matching partner${D.capped?` and ${plural(D.capped,'session')} over ${CAP_APP} min were capped`:''}. This happens if the phone was offline or locked inside an app.`]);
+    h+=`<div class="tk-icol" style="flex:none"><h3 style="color:var(--navy)">What this says</h3>${notes.map(([c,t,d])=>`<article class="tk-ins ${c}"><b>${t}</b><span>${d}</span></article>`).join('')}</div>`;
+    el.innerHTML=h;
+  }
+  function hourStrip(D){
+    const mx=Math.max(1,...D.hours.map(x=>Math.max(x.p,x.s)));
+    const cell=(v,c)=>`<span title="${hm(v)}" style="background:${v?c:'var(--paper-dark)'};opacity:${v?(0.25+0.75*v/mx).toFixed(2):1}"></span>`;
+    return `<div class="tk-hours"><span class="l">Phone</span><div>${D.hours.map((x,i)=>cell(x.p,'var(--maroon)').replace('title="','title="'+i+':00 · ')).join('')}</div>
+      <span class="l">Study</span><div>${D.hours.map((x,i)=>cell(x.s,'var(--navy)').replace('title="','title="'+i+':00 · ')).join('')}</div>
+      <span></span><div class="ax"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>
+      <span style="font-size:12.5px;color:var(--muted)">Darker = more minutes in that hour.${D.studySrc==='log'?' Study by hour needs the Study Focus automations.':''}</span>`;
   }
 
   /* ---------- wiring ---------- */
