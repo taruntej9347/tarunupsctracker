@@ -803,6 +803,87 @@
   .hm-foot{border-top:0; background:linear-gradient(var(--line),var(--line)) no-repeat 32px 0/calc(100% - 64px) 1px;}
   .cb-fab{display:none !important;}
   @media (max-width:720px){ .hm-stats{max-width:none; margin-left:14px; margin-right:14px;} .hm-foot{background-position:14px 0; background-size:calc(100% - 28px) 1px;} }
+  /* ===== v11: Prep Tracker (live Google Sheet) ===== */
+  .tk{display:flex; flex-direction:column; gap:20px;}
+  .tk-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px;}
+  .tk-title{display:flex; flex-direction:column; gap:5px;}
+  .tk-kick{font-size:12px; font-weight:700; color:var(--maroon); letter-spacing:.06em; text-transform:uppercase;}
+  .tk-title h2{margin:0; font:700 34px 'Source Serif 4',serif; color:var(--navy);}
+  .tk-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px;}
+  .tk-pill{display:inline-flex; align-items:center; gap:8px; background:var(--white); border:1px solid var(--line); border-radius:20px; padding:7px 14px; font-size:13px; color:var(--ink); max-width:560px;}
+  .tk-pill i{width:8px; height:8px; flex:none; border-radius:50%; background:var(--muted);} .tk-pill.live i{background:var(--good);} .tk-pill.warn i{background:var(--gold);} .tk-pill.err i{background:var(--maroon);}
+  .tk-btn{background:var(--maroon); color:#fff; border:0; border-radius:7px; padding:0 16px; min-height:40px; font:600 14px 'Inter',sans-serif; cursor:pointer;}
+  .tk-btn:hover{background:var(--maroon-dark);} .tk-btn.ghost{background:transparent; color:var(--navy); border:1px solid var(--line);} .tk-btn.ghost:hover{background:var(--paper-dark);}
+  .tk-set{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 16px; background:var(--white); border:1px solid var(--line-soft); border-top:3px solid var(--gold); border-radius:10px; padding:18px 20px;}
+  .tk-set[hidden]{display:none;}
+  .tk-set label{display:flex; flex-direction:column; gap:5px; font-size:12.5px; font-weight:600; color:var(--muted);}
+  .tk-set label.wide{flex:1 1 420px;} .tk-set label.chk{flex-direction:row; align-items:center; gap:8px; color:var(--ink); padding-bottom:10px;}
+  .tk-set input[type=url], .tk-set input[type=date], .tk-set select{font:14px 'Inter',sans-serif; padding:9px 11px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); min-height:40px; box-sizing:border-box;}
+  .tk-note{flex-basis:100%; margin:0; font-size:12.5px; color:var(--muted);}
+  .tk-tabs{display:flex; gap:4px; border-bottom:2px solid var(--navy-bg); flex-wrap:wrap;}
+  [data-theme=dark] .tk-tabs{border-bottom-color:var(--line);}
+  .tk-tabs button{background:transparent; border:0; padding:11px 18px; font:600 15px 'Inter',sans-serif; color:var(--navy); cursor:pointer; border-radius:7px 7px 0 0; min-height:44px;}
+  .tk-tabs button:hover{background:var(--paper-dark);} .tk-tabs button.on{background:var(--navy-bg); color:#fff; font-weight:700;}
+  [data-theme=dark] .tk-tabs button.on{background:var(--navy-light);}
+  .tk-pane{display:none; flex-direction:column; gap:20px;} .tk-pane.on{display:flex;}
+  .tk-kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px;}
+  .tk-k{background:var(--white); border:1px solid var(--line-soft); border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .tk-k span{font-size:12.5px; color:var(--muted);} .tk-k b{font:700 30px/1.15 'Source Serif 4',serif; color:var(--navy);} .tk-k b small{font-size:16px; color:var(--muted); font-weight:600;}
+  .tk-k.dark{background:var(--navy-bg); border-color:var(--navy-bg);} .tk-k.dark span{color:#c9d2df;} .tk-k.dark b{color:#f1d58e;} .tk-k.dark b small{color:#c9d2df;}
+  [data-theme=dark] .tk-k.dark{background:var(--navy-light); border-color:var(--navy-light);}
+  .tk-k b.bad{color:var(--maroon);} .tk-k b.ok{color:var(--good);}
+  .tk-k .tk-bar{margin-top:4px;}
+  .tk-bar{height:8px; background:var(--paper-dark); border-radius:4px; overflow:hidden;} .tk-bar i{display:block; height:100%; border-radius:4px; background:var(--maroon);}
+  .tk-row{display:flex; flex-wrap:wrap; gap:18px; align-items:stretch;}
+  .tk-card{background:var(--white); border:1px solid var(--line-soft); border-radius:10px; padding:20px 22px; display:flex; flex-direction:column; gap:14px; min-width:0; flex:1 1 420px;}
+  .tk-card.grow{flex:999 1 600px;}
+  .tk-card h3{margin:0; font:700 20px 'Source Serif 4',serif; color:var(--navy);}
+  .tk-ch{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;} .tk-ch span{font-size:13px; color:var(--muted);}
+  .tk-paper{display:flex; flex-direction:column; gap:6px;} .tk-paper div:first-child{display:flex; justify-content:space-between; gap:10px; font-size:14px;} .tk-paper em{font-style:normal; color:var(--muted);}
+  .tk-paper .tk-bar{height:10px;}
+  .tk-heat{display:flex; gap:8px;} .tk-heat-d{display:grid; grid-template-rows:repeat(7,16px); gap:4px; font-size:10.5px; color:var(--muted); line-height:16px;}
+  .tk-heat-g{flex:1; display:grid; grid-template-rows:repeat(7,16px); grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; min-width:0;}
+  .tk-heat-g span{border-radius:3px; background:#ebe4d3;} .tk-heat-g .h1{background:#d9c08a;} .tk-heat-g .h2{background:#b88a2e;} .tk-heat-g .h3{background:#8c2f39;} .tk-heat-g .hx{background:transparent;}
+  [data-theme=dark] .tk-heat-g span{background:#232a35;} [data-theme=dark] .tk-heat-g .h1{background:#6b5a2e;} [data-theme=dark] .tk-heat-g .h2{background:#b88a2e;} [data-theme=dark] .tk-heat-g .h3{background:#d1a74b;} [data-theme=dark] .tk-heat-g .hx{background:transparent;}
+  .tk-heat-m{display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); padding-left:36px;}
+  .tk-leg{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted);} .tk-leg i{width:13px; height:13px; border-radius:3px; display:inline-block;}
+  table.tk-t{width:100%; min-width:620px; border-collapse:separate; border-spacing:0; font-size:13.5px;}
+  table.tk-t th, table.tk-t td{border-bottom:1px solid var(--line-soft); padding:9px 12px; text-align:left;}
+  table.tk-t thead th{background:var(--navy-bg); color:#fff; font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;}
+  [data-theme=dark] table.tk-t thead th{background:var(--navy-light);}
+  table.tk-t tbody th{font-weight:600; color:var(--navy);}
+  table.tk-t tr.hl td, table.tk-t tr.hl th{background:#eef4ec; font-weight:700;} [data-theme=dark] table.tk-t tr.hl td, [data-theme=dark] table.tk-t tr.hl th{background:#1d2b20;}
+  .tk-y{color:var(--good); font-weight:700;} .tk-n{color:var(--maroon); font-weight:700;} .tk-mu{color:var(--muted);}
+  .tk-chip{display:inline-block; padding:3px 10px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap;}
+  .tk-chip.c1{background:#e3ece2; color:#2f5b3b;} .tk-chip.c2{background:#f3e8c9; color:#6b4f0f;} .tk-chip.c3{background:#f2dfe0; color:#7a2630;} .tk-chip.c4{background:#e5e9f0; color:#1c2b45;}
+  [data-theme=dark] .tk-chip.c1{background:#1d2b20; color:#9bd1a8;} [data-theme=dark] .tk-chip.c2{background:#3a3117; color:#f1d58e;} [data-theme=dark] .tk-chip.c3{background:#3a1d21; color:#e9a5ab;} [data-theme=dark] .tk-chip.c4{background:#1f2a3d; color:#a9c0de;}
+  .tk-more{align-self:flex-start; background:transparent; border:0; color:var(--maroon); font:600 13.5px 'Inter',sans-serif; cursor:pointer; padding:6px 0;}
+  .tk-legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--ink);} .tk-legend span{display:inline-flex; align-items:center; gap:6px;} .tk-legend i{width:18px; display:inline-block;}
+  .tk-svg{width:100%; min-width:680px; aspect-ratio:1200/330; height:auto; display:block;}
+  .tk-svg text{font-family:'Inter',sans-serif; font-size:12px; fill:var(--muted);}
+  .tk-own{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; background:var(--paper); border-radius:8px; padding:14px 16px;}
+  .tk-own label{display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:600; color:var(--muted);}
+  .tk-own input{font:15px 'Inter',sans-serif; padding:8px 11px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink); min-height:40px; box-sizing:border-box;}
+  .tk-own span{font-size:15px; color:var(--navy); padding-bottom:9px;}
+  .tk-hb{display:grid; grid-template-columns:40px minmax(0,1fr) 32px; align-items:center; gap:10px; font-size:13px;} .tk-hb span{color:var(--muted);} .tk-hb b{text-align:right;} .tk-hb .tk-bar{height:14px; border-radius:3px;} .tk-hb .tk-bar i{border-radius:3px;}
+  .tk-gauge{flex:1 1 320px; background:var(--navy-bg); color:#fff; border-radius:12px; padding:24px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center;}
+  [data-theme=dark] .tk-gauge{background:var(--navy-light);}
+  .tk-gauge .k{font-size:12.5px; font-weight:700; color:#d1a74b; letter-spacing:.06em; text-transform:uppercase;} .tk-gauge b{font:700 22px 'Source Serif 4',serif;} .tk-gauge p{margin:0; font-size:14px; line-height:1.55; color:#c9d2df; max-width:320px;} .tk-gauge small{font-size:12.5px; color:#c9d2df;}
+  .tk-inds{flex:999 1 620px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; min-width:0;}
+  .tk-ind{background:var(--white); border:1px solid var(--line-soft); border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:8px;}
+  .tk-ind > div:first-child{display:flex; justify-content:space-between; align-items:baseline; gap:8px;} .tk-ind > div:first-child b:first-child{font-size:15px; color:var(--navy);} .tk-ind .sc{font:700 26px 'Source Serif 4',serif;}
+  .tk-ind p{margin:0; font-size:13px; line-height:1.45;} .tk-ind p.fx{color:var(--muted); font-size:12.5px;} .tk-ind p.fx b{color:var(--maroon);}
+  .tk-target{background:var(--navy-bg); color:#fff; border-radius:12px; padding:22px 26px; display:flex; flex-wrap:wrap; align-items:center; gap:22px;}
+  [data-theme=dark] .tk-target{background:var(--navy-light);}
+  .tk-target > div:first-child{flex:999 1 480px; display:flex; flex-direction:column; gap:7px; min-width:0;} .tk-target .k{font-size:12.5px; font-weight:700; color:#d1a74b; letter-spacing:.06em; text-transform:uppercase;} .tk-target b{font:700 26px/1.2 'Source Serif 4',serif;} .tk-target p{margin:0; font-size:15px; line-height:1.5; color:#c9d2df;}
+  .tk-target > div:last-child{flex:1 1 220px; display:flex; flex-direction:column; gap:6px; font-size:13px; color:#c9d2df;} .tk-target .tk-bar{height:10px; background:#2c3d5c;} .tk-target .tk-bar i{background:#d1a74b;}
+  .tk-icol{flex:1 1 460px; display:flex; flex-direction:column; gap:12px; min-width:0;}
+  .tk-icol h3{margin:0; font:700 20px 'Source Serif 4',serif;}
+  .tk-ins{background:var(--white); border:1px solid var(--line-soft); border-top:4px solid var(--maroon); border-radius:10px; padding:15px 18px; display:flex; flex-direction:column; gap:6px;}
+  .tk-ins.g{border-top-color:var(--good);} .tk-ins.c{border-top-color:var(--gold);}
+  .tk-ins b{font-size:15.5px; line-height:1.35; color:var(--navy);} .tk-ins span{font-size:14px; line-height:1.5;} .tk-ins a{font-size:13px; font-weight:600; color:var(--maroon); cursor:pointer;}
+  .tk-empty{background:var(--white); border:1px dashed var(--line); border-radius:10px; padding:28px; text-align:center; color:var(--muted); font-size:14px;}
+  @media (max-width:720px){ .tk-kpis{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .tk-kpis > :first-child{grid-column:1/-1;} .tk-k{padding:13px 14px;} .tk-title h2{font-size:26px;} .tk-tabs button{padding:10px 12px; font-size:14px;} .tk-k b{font-size:24px;} .tk-card{padding:16px;} .tk-target b{font-size:21px;} .tk-heat-g{grid-template-rows:repeat(7,11px); gap:2px;} .tk-heat-d{grid-template-rows:repeat(7,11px); gap:2px; font-size:9px; line-height:11px;} .tk-heat-m{padding-left:28px;} }
 </style>
 </head>
 <body class="is-home">
@@ -1250,20 +1331,42 @@
   </div>
 
   <!-- ================= PREP TRACKER ================= -->
-  <div class="view" id="view-tracker">
-    <div class="panel">
-      <h3>Preparation tracker &middot; live from Google Sheets</h3>
-      <div class="filterbar" style="border:0;padding:0;margin:0;">
-        <div class="fgroup"><label>Sheet link</label><input type="text" id="trUrl" style="min-width:340px" placeholder="https://docs.google.com/spreadsheets/d/..." value="https://docs.google.com/spreadsheets/d/1nfdh8UniqhgA85UTls1GrdMymfy5iTUAKH71fhetR3o/edit?usp=sharing"></div>
-        <div class="fgroup"><label>Tab name (optional)</label><input type="text" id="trTab" placeholder="first tab"></div>
-        <div class="fgroup"><label>Period</label><select id="trRange"><option value="0">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></div>
-        <button class="btn" id="trGo">Connect / Refresh</button>
-        <label class="toggle-row"><input type="checkbox" id="trAuto" checked> Auto-refresh (5 min)</label>
+    <div class="view" id="view-tracker">
+    <div class="tk">
+      <div class="tk-head">
+        <div class="tk-title">
+          <span class="tk-kick">Plan my attempt &middot; Prep tracker</span>
+          <h2>Your preparation, live</h2>
+        </div>
+        <div class="tk-actions">
+          <span class="tk-pill" id="tkPill"><i></i><span>Connecting to your sheet&hellip;</span></span>
+          <button type="button" class="tk-btn" id="tkRefresh">Refresh now</button>
+          <button type="button" class="tk-btn ghost" id="tkSetBtn" aria-expanded="false" aria-controls="tkSet">Sheet &amp; dates</button>
+        </div>
       </div>
-      <div class="filterbar" id="trMap" style="border:0;padding:0;margin:12px 0 0;"></div>
-      <div class="tr-msg" id="trMsg">Paste your sheet link and press Connect. The sheet must be shared as &ldquo;Anyone with the link &rarr; Viewer&rdquo;. Columns are detected from your header row; change them above if needed.</div>
+
+      <form class="tk-set" id="tkSet" hidden>
+        <label class="wide">Google Sheet link<input type="url" id="tkUrl" placeholder="https://docs.google.com/spreadsheets/d/..."></label>
+        <label>Prelims date<input type="date" id="tkPre"></label>
+        <label>Mains date<input type="date" id="tkMains"></label>
+        <label>Revision time before Prelims<select id="tkBuf"><option value="0">None</option><option value="28">4 weeks</option><option value="42">6 weeks</option><option value="56">8 weeks</option></select></label>
+        <label class="chk"><input type="checkbox" id="tkAuto"> Refresh every 5 minutes</label>
+        <button type="submit" class="tk-btn">Save &amp; sync</button>
+        <p class="tk-note">The sheet must be shared as <b>Anyone with the link &rarr; Viewer</b>. The tracker reads the <b>Daily_Class_Log</b> and <b>Class_Tracker</b> tabs, so keep those tab names and column headings.</p>
+      </form>
+
+      <nav class="tk-tabs" id="tkTabs" aria-label="Tracker sections">
+        <button type="button" data-p="dash" class="on">Dashboard</button>
+        <button type="button" data-p="pace">Pace</button>
+        <button type="button" data-p="ready">Readiness</button>
+        <button type="button" data-p="ins">Insights</button>
+      </nav>
+
+      <div class="tk-pane on" id="tkP-dash"></div>
+      <div class="tk-pane" id="tkP-pace"></div>
+      <div class="tk-pane" id="tkP-ready"></div>
+      <div class="tk-pane" id="tkP-ins"></div>
     </div>
-    <div id="trDash"></div>
   </div>
 
   <!-- ================= CADRE SIMULATION ================= -->
@@ -2494,16 +2597,20 @@ renderExplorer();
 })();
 </script>
 <script>
-/* ================= PREP TRACKER (Google Sheets) ================= */
+window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject Name,Specific Topic Covered,Study Duration (Hrs),Lecture Watched,Running Notes (6/10),Short Notes (8/10),Mastered Notes (10/10),PYQ Attempts (0-10),Mains Qs Written,Mains Paper\n2026-08-21,183,MOD-13,Indian Polity & Constitution,Historical Background & Constitutional Framework,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-08-22,184,MOD-13,Indian Polity & Constitution,Historical Background & Constitutional Framework,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-08-27,185,MOD-13,Indian Polity & Constitution,Preamble & Salient Features of Constitution,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-08-30,186,MOD-13,Indian Polity & Constitution,\"Supreme Court: Jurisdiction, Appointment & Collegium System\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-08-31,187,MOD-13,Indian Polity & Constitution,\"Supreme Court: Jurisdiction, Appointment & Collegium System\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-01,188,MOD-13,Indian Polity & Constitution,Constitutional Remedies & Writs (Art 32 & 226),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-02,189,MOD-13,Indian Polity & Constitution,\"High Courts, Subordinate Courts & Judicial Review / Activism\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-03,190,MOD-13,Indian Polity & Constitution,\"President & Vice-President: Powers, Election & Ordinance\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-04,191,MOD-13,Indian Polity & Constitution,\"President & Vice-President: Powers, Election & Ordinance\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-09,192,MOD-13,Indian Polity & Constitution,\"President & Vice-President: Powers, Election & Ordinance\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-11,193,MOD-13,Indian Polity & Constitution,Prime Minister & Union Council of Ministers (CoM),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-12,194,MOD-13,Indian Polity & Constitution,\"Governor: Role, Powers, Discretion & State Legislature\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-15,195,MOD-13,Indian Polity & Constitution,Union and its Territory & Citizenship Provisions,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-17,196,MOD-13,Indian Polity & Constitution,Union and its Territory & Citizenship Provisions,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-18,197,MOD-13,Indian Polity & Constitution,\"High Courts, Subordinate Courts & Judicial Review / Activism\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-19,198,MOD-13,Indian Polity & Constitution,\"High Courts, Subordinate Courts & Judicial Review / Activism\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-21,199,MOD-13,Indian Polity & Constitution,\"High Courts, Subordinate Courts & Judicial Review / Activism\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-21,200,MOD-13,Indian Polity & Constitution,Fundamental Rights: Equality & Freedoms (Art 14-22),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-22,201,MOD-13,Indian Polity & Constitution,Fundamental Rights: Equality & Freedoms (Art 14-22),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-22,202,MOD-13,Indian Polity & Constitution,Fundamental Rights: Equality & Freedoms (Art 14-22),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-23,203,MOD-13,Indian Polity & Constitution,Fundamental Rights: Equality & Freedoms (Art 14-22),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-23,204,MOD-13,Indian Polity & Constitution,Fundamental Rights: Equality & Freedoms (Art 14-22),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-24,205,MOD-13,Indian Polity & Constitution,Fundamental Rights: Exploitation & Religion (Art 23-28),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-24,206,MOD-13,Indian Polity & Constitution,Constitutional Remedies & Writs (Art 32 & 226),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-25,207,MOD-13,Indian Polity & Constitution,Directive Principles of State Policy (DPSP Part IV),3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-25,208,MOD-13,Indian Polity & Constitution,\"Election Commission, CAG, UPSC & Finance Commission\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-26,209,MOD-13,Indian Polity & Constitution,\"Election Commission, CAG, UPSC & Finance Commission\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-27,210,MOD-13,Indian Polity & Constitution,\"Election Commission, CAG, UPSC & Finance Commission\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-28,211,MOD-13,Indian Polity & Constitution,\"Parliament: Structure, Sessions, Law Making & Budget\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-28,212,MOD-13,Indian Polity & Constitution,\"Parliament: Structure, Sessions, Law Making & Budget\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-28,213,MOD-13,Indian Polity & Constitution,\"Parliamentary Committees, Motions & Privileges\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-29,214,MOD-13,Indian Polity & Constitution,\"Parliamentary Committees, Motions & Privileges\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-29,215,MOD-13,Indian Polity & Constitution,\"Parliamentary Committees, Motions & Privileges\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-30,216,MOD-13,Indian Polity & Constitution,\"Parliament: Structure, Sessions, Law Making & Budget\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-30,217,MOD-13,Indian Polity & Constitution,\"Parliament: Structure, Sessions, Law Making & Budget\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-09-30,218,MOD-13,Indian Polity & Constitution,\"Parliamentary Committees, Motions & Privileges\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-10-01,219,MOD-13,Indian Polity & Constitution,\"Legislative, Administrative & Financial Relations\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-10-01,220,MOD-13,Indian Polity & Constitution,\"Legislative, Administrative & Financial Relations\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-10-06,221,MOD-13,Indian Polity & Constitution,\"Legislative, Administrative & Financial Relations\",3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-09,222,MOD-13,Indian Polity & Constitution,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-10,3,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-12,4,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-13,5,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-15,6,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-16,7,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-16,8,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-18,9,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-18,10,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-19,11,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-20,12,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-22,13,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-23,14,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-25,15,MOD-01,Governance,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-26,124,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-27,125,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-29,126,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-12-04,127,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-12-05,128,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-11-05,129,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-12-08,130,MOD-09,Internal Security,,3,TRUE,TRUE,FALSE,FALSE,,,\n2026-12-09,23,MOD-03,Disaster Management,,3,TRUE,FALSE,FALSE,FALSE,,,\n2026-12-09,24,MOD-03,Disaster Management,,3,TRUE,FALSE,FALSE,FALSE,,,\n2026-12-10,25,MOD-03,Disaster Management,,3,TRUE,FALSE,FALSE,FALSE,,,\n2026-12-10,26,MOD-03,Disaster Management,,3,TRUE,FALSE,FALSE,FALSE,,,\n2026-12-11,27,MOD-03,Disaster Management,,3,TRUE,FALSE,FALSE,FALSE,,,\n", "mods": ",,,,,,,,,,,,,\nMOD-01,GS 2,Governance,3–15,3,15,13,\"Good Governance, E-Governance, Citizens Charter, RTI, Lokpal & Ombudsman, Civil Services Role, NGOs & SHGs, Schemes\",TRUE,TRUE,FALSE,In Progress,13,\nMOD-02,GS 1,Medieval History,16–22,16,22,7,\"Tripartite Struggle, Cholas, Delhi Sultanate, Vijayanagara & Bahmani, Mughal Empire, Maratha Empire, Persian Sources\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-03,GS 3,Disaster Management,23–30,23,30,8,\"DM Framework in India, NDMA Act 2005, Sendai Framework, Institutional Setup, Floods, Earthquakes, Cyclones, Mitigation\",FALSE,FALSE,FALSE,In Progress,5,\nMOD-04,GS 1,Ancient Art & Culture,31–55,31,55,25,\"Prehistoric Art, IVC Culture, Vedic Age, Mauryan Art (Stupas/Pillars), Temple Architecture, Indo-Islamic, Classical Dance & Music, Philosophy\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-05,GS 1,Post-Independence India,56–65,56,65,10,\"Integration of Princely States, Linguistic Reorganization, Tribal Integration, Nehruvian Foreign Policy, 1962/1965/1971 Wars, Emergency\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-06,GS 2,International Relations,66–82,66,82,17,\"Foreign Policy, South Asian Neighbours, Quad, I2U2, SCO, ASEAN, BIMSTEC, Relations with US/Russia/China, Multilateral Institutions\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-07,GS 1,World Geography,83–104,83,104,22,\"Global Physical Features, Natural Resources Distribution, World Agriculture & Industrial Belts, Geopolitics & Strategic Chokepoints\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-08,GS 3,Environment & Ecology,105–123,105,123,19,\"Ecology Principles, Biodiversity Conservation, Environmental Pollution, Climate Change & COP, Ozone Layer, EIA Guidelines\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-09,GS 3,Internal Security,124–130,124,130,7,\"Left Wing Extremism, Cross-Border Infiltration, J&K & North-East Security, Border Management, Cyber Security, Money Laundering\",TRUE,TRUE,FALSE,In Progress,7,\nMOD-10,GS 4,\"Ethics, Integrity & Aptitude\",131–157,131,157,27,\"Human Values, Moral Thinkers, Emotional Intelligence, Foundational Civil Service Values, Probity in Governance, 2nd ARC, Case Studies\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-11,GS 3,Indian Economy (Macro & External),158–167,158,167,10,\"National Income Accounting, Inclusive Growth, Planning History, BoP, Foreign Exchange & Forex Reserves, Trade Agreements, IMF/WB\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-12,GS 1,Physical Geography,168–182,168,182,15,\"Geomorphology (Plate Tectonics, Earthquakes, Volcanism), Climatology (Pressure Belts, Cyclones, Monsoons), Oceanography (Currents/Relief)\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-13,GS 2,Indian Polity & Constitution,183–222,183,222,40,\"Constitutional Framework, Preamble, Fundamental Rights, DPSP, Executive, Parliament, Supreme Court & High Courts, Federalism, PRIs\",TRUE,TRUE,FALSE,In Progress,40,\nMOD-14,GS 3,Science & Technology,223–251,223,251,29,\"Space Technology & ISRO Missions, Nuclear Energy, Defence Tech, Biotechnology & Health, IPR, Nanotechnology, AI & Robotics\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-15,GS 1,Indian Geography,252–275,252,275,24,\"Physiography of India, Drainage Systems, Indian Monsoons & Climate, Soils, Natural Forests, Mineral Belts, Transport Networks\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-16,GS 3,\"Indian Economy (Fiscal, Banking & Agri)\",276–322,276,322,47,\"Fiscal Policy, Budgeting & Tax Reforms, Inflation Dynamics, Monetary Policy & RBI, Banking Sector & NPAs, Agriculture & PDS, Infrastructure\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-17,GS 1,Indian Society,323–343,323,343,21,\"Salient Features & Diversity, Women & Gender Issues, Population Dynamics, Poverty & Hunger, Urbanization Challenges, Secularism, Regionalism\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-18,GS 3,General Science,344–352,344,352,9,\"Human Biology & Health, Cell Structure, Genetics, Everyday Physics, States of Matter, Optics, Chemical Substances in Daily Life\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-19,Essay,Essay Paper,353,353,353,1,\"Essay Framework, Thematic Deconstruction, Philosophical & Abstract Analysis, PESTLE Structuring, Introductions & Conclusions\",FALSE,FALSE,FALSE,Not Started,0,\nMOD-20,GS 1,Modern Indian History,438–455,438,455,18,\"European Advent, British Land & Economic Policies, 1857 Uprising, Socio-Religious Reform Movements, Freedom Struggle Phases, Independence\",FALSE,FALSE,FALSE,Not Started,0,\n"};
+/* ================= PREP TRACKER v11 (live Google Sheet) ================= */
 (function(){
   const $=id=>document.getElementById(id);
-  const FIELDS=[['date','Date'],['subject','Subject'],['topic','Topic'],['hours','Hours'],['status','Status'],['score','Mock score']];
-  const HINT={date:/date|day|when/i,subject:/subject|paper|area|section/i,topic:/topic|chapter|unit|syllabus|task|item/i,hours:/hour|hrs|duration|spent|time/i,status:/status|done|complete|progress/i,score:/score|marks|mock|test|result/i};
+  const DAY=864e5;
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}};
   const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  let head=[], rows=[], map=ld('trMapSel',{}), timer=null, loadedAt=0;
+  const DEF={url:'https://docs.google.com/spreadsheets/d/1nfdh8UniqhgA85UTls1GrdMymfy5iTUAKH71fhetR3o/edit?usp=sharing', pre:'2027-05-23', mains:'2027-08-20', buf:42, auto:true, own:''};
+  const cfg=Object.assign({},DEF,ld('tk_cfg',{}));
+  const SNAP=window.TK_SNAPSHOT||null;
+  let data=null, src='', syncedAt=0, busy=false, showAll=false, pane='dash';
 
+  /* ---------- parsing ---------- */
   function parseCSV(t){const o=[];let r=[],c='',q=false;
     for(let i=0;i<t.length;i++){const ch=t[i];
       if(q){ if(ch==='"'){ if(t[i+1]==='"'){c+='"';i++;} else q=false; } else c+=ch; }
@@ -2512,104 +2619,330 @@ renderExplorer();
       else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; r.push(c);c='';o.push(r);r=[]; }
       else c+=ch; }
     if(c!==''||r.length){r.push(c);o.push(r);} return o; }
-  function pd(s){s=(s||'').trim(); if(!s) return null; let m;
+  const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  function pd(s){s=String(s||'').trim(); if(!s) return null; let m;
+    if(m=s.match(/^Date\((\d+),(\d+),(\d+)/)) return new Date(+m[1],+m[2],+m[3]);
     if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)) return new Date(+m[1],m[2]-1,+m[3]);
+    if(m=s.match(/^(\d{1,2})[\s\-\/.]([A-Za-z]{3})[A-Za-z]*[\s\-\/.,]+(\d{2,4})/)){let y=+m[3]; if(y<100)y+=2000; const mo=MON[m[2].toLowerCase()]; if(mo!=null) return new Date(y,mo,+m[1]);}
     if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)){let a=+m[1],b=+m[2],y=+m[3]; if(y<100)y+=2000; if(b>12){const x=a;a=b;b=x;} return new Date(y,b-1,a);}
     const d=new Date(s); return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
-  function ph(s){s=(s||'').trim(); if(!s) return 0; let m;
-    if(m=s.match(/^(\d+):(\d+)/)) return +m[1]+m[2]/60;
-    if(m=s.match(/(\d+(?:\.\d+)?)\s*h(?:r|rs|ours?)?\s*(?:(\d+)\s*m)?/i)) return +m[1]+(m[2]?m[2]/60:0);
-    if(m=s.match(/(\d+(?:\.\d+)?)\s*m(?:in)?/i)) return m[1]/60;
-    const n=parseFloat(s); return isNaN(n)?0:n; }
-  const psc=s=>{const n=parseFloat((s||'').replace(/,/g,'')); return isNaN(n)?null:n;};
-  const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-  const isDone=s=>/done|complet|finish|revis|^yes$|✓|✔|^true$|100/i.test(s);
-  const f1=v=>(Math.round(v*10)/10).toString();
+  const num=s=>{const n=parseFloat(String(s||'').replace(/[^\d.\-]/g,'')); return isNaN(n)?0:n;};
+  const yes=s=>/^(true|yes|y|1|x|✓|✔|done)$/i.test(String(s||'').trim());
 
-  function msg(t,err){const m=$('trMsg'); m.textContent=t; m.className='tr-msg'+(err?' err':'');}
-  function buildUrl(){
-    const u=$('trUrl').value.trim(), tab=$('trTab').value.trim(), g=u.match(/[#&?]gid=(\d+)/);
-    if(/\/d\/e\//.test(u)) return u.split('?')[0].replace('/pubhtml','/pub')+'?output=csv'+(g?'&gid='+g[1]:'')+'&_='+Date.now();
-    const m=u.match(/\/d\/([\w-]+)/); if(!m) return null;
-    return 'https://docs.google.com/spreadsheets/d/'+m[1]+'/gviz/tq?tqx=out:csv'+(tab?'&sheet='+encodeURIComponent(tab):g?'&gid='+g[1]:'')+'&_='+Date.now();
+  const LOGCOLS={date:/^date/i, cls:/class\s*(#|no)/i, mod:/module/i, subj:/subject/i, topic:/topic/i, hrs:/duration|hours|hrs/i, watched:/watched/i, run:/running/i, short:/short/i, mast:/master/i, pyq:/pyq/i, mq:/mains\s*q/i};
+  const LOGDEF={date:0,cls:1,mod:2,subj:3,topic:4,hrs:5,watched:6,run:7,short:8,mast:9,pyq:10,mq:11};
+  const MODCOLS={code:/^module/i, paper:/paper/i, subj:/subject/i, start:/^start/i, end:/^end/i, total:/total/i, watched:/watched/i, notes:/notes/i, pyq:/pyq/i, status:/status/i, done:/completed/i};
+  const MODDEF={code:0,paper:1,subj:2,start:4,end:5,total:6,watched:8,notes:9,pyq:10,status:11,done:12};
+  function colMap(rows,cols,def,key){
+    for(let i=0;i<Math.min(rows.length,12);i++){
+      const r=rows[i]; if(!r.some(c=>cols[key].test(String(c).trim()))) continue;
+      const m={}, used=new Set();
+      Object.keys(cols).forEach(k=>{ const j=r.findIndex((c,x)=>!used.has(x)&&cols[k].test(String(c).trim())); m[k]=j; if(j>=0) used.add(j); });
+      return {m, start:i+1};
+    }
+    return {m:Object.assign({},def), start:0};
   }
-  async function load(){
-    const u=buildUrl(); if(!u){msg('Paste a valid Google Sheets link first.',1);return;}
-    msg('Loading...');
+  function parseLog(t){
+    const rows=parseCSV(t), {m,start}=colMap(rows,LOGCOLS,LOGDEF,'date'), g=(r,k)=>m[k]>=0?r[m[k]]:'';
+    const out=[];
+    rows.slice(start).forEach(r=>{ const d=pd(g(r,'date')); if(!d) return;
+      out.push({d, cls:num(g(r,'cls')), mod:String(g(r,'mod')||'').trim().toUpperCase(), subj:String(g(r,'subj')||'').trim(), topic:String(g(r,'topic')||'').trim(), hrs:num(g(r,'hrs')),
+        w:m.watched>=0?yes(g(r,'watched')):true, run:yes(g(r,'run')), sh:yes(g(r,'short')), ma:yes(g(r,'mast')), pyq:num(g(r,'pyq')), mq:num(g(r,'mq'))}); });
+    return out.sort((a,b)=>a.d-b.d);
+  }
+  function parseMods(t){
+    const rows=parseCSV(t), {m,start}=colMap(rows,MODCOLS,MODDEF,'code'), g=(r,k)=>m[k]>=0?r[m[k]]:'';
+    const out=[];
+    rows.slice(start).forEach(r=>{ const code=String(g(r,'code')||'').trim().toUpperCase(); if(!/^MOD/.test(code)) return;
+      const s=num(g(r,'start')), e=num(g(r,'end')); let total=num(g(r,'total')); if(!total&&e>=s&&s) total=e-s+1;
+      out.push({code, paper:String(g(r,'paper')||'').trim()||'Other', subj:String(g(r,'subj')||'').trim(), start:s, end:e, total, w:yes(g(r,'watched')), notes:yes(g(r,'notes')), pyq:yes(g(r,'pyq')), status:String(g(r,'status')||'').trim(), sheetDone:num(g(r,'done'))}); });
+    return out;
+  }
+
+  /* ---------- loading ---------- */
+  function sheetId(u){ const m=String(u||'').match(/\/d\/([\w-]{20,})/); return m?m[1]:null; }
+  async function getTab(id,name,range){
+    const base='https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(name);
+    const tries=[base+'&range='+range+'&headers=1', base];
+    let last;
+    for(const u of tries){
+      try{ const r=await fetch(u+'&_='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
+        const t=await r.text(); if(/^\s*<(!doctype|html)/i.test(t)) throw new Error('not shared');
+        return t; }catch(e){ last=e; }
+    }
+    throw last;
+  }
+  async function sync(){
+    if(busy) return; const id=sheetId(cfg.url);
+    if(!id){ pill('err','Add your Google Sheet link under "Sheet & dates".'); return; }
+    busy=true; pill('', 'Syncing with your sheet…');
     try{
-      const r=await fetch(u); if(!r.ok) throw new Error(r.status);
-      const t=await r.text(); if(/^\s*<(!doctype|html)/i.test(t)) throw new Error('not public');
-      const g=parseCSV(t).filter(x=>x.some(c=>c.trim()));
-      if(g.length<2) throw new Error('empty');
-      head=g[0].map(h=>h.trim()); rows=g.slice(1); loadedAt=Date.now();
-      sv('trCfg',{u:$('trUrl').value,t:$('trTab').value,a:$('trAuto').checked});
-      automap(); mapUI(); render(); msg('Updated '+new Date().toLocaleTimeString()+' \u00b7 '+rows.length+' rows');
-    }catch(e){ msg('Could not read the sheet. Check the link and set sharing to "Anyone with the link: Viewer" (or File > Share > Publish to web). If you opened this file from a folder and it still fails, host it or open it in Chrome.',1); }
+      const [lt,mt]=await Promise.all([getTab(id,'Daily_Class_Log','B6:N3000'), getTab(id,'Class_Tracker','A4:N80')]);
+      const log=parseLog(lt), mods=parseMods(mt);
+      if(!mods.length) throw new Error('no modules');
+      data={log,mods}; src='live'; syncedAt=Date.now();
+      sv('tk_cache',{lt,mt,at:syncedAt});
+      render();
+    }catch(e){
+      const c=ld('tk_cache',null);
+      if(c&&!data){ data={log:parseLog(c.lt),mods:parseMods(c.mt)}; src='cache'; syncedAt=c.at; render(); }
+      else if(!data&&SNAP){ data={log:parseLog(SNAP.log),mods:parseMods(SNAP.mods)}; src='snap'; syncedAt=new Date(SNAP.at).getTime(); render(); }
+      else if(!data){ ['dash','pace','ready','ins'].forEach(p=>$('tkP-'+p).innerHTML='<div class="tk-empty">Could not read your sheet. Check the link, and share it as &ldquo;Anyone with the link &rarr; Viewer&rdquo;.</div>'); }
+      if(src!=='live') pillFail();
+      else pill('warn','Could not refresh just now · showing data from '+ago(syncedAt));
+    }finally{ busy=false; updPill(); }
   }
-  function automap(){const used=new Set();
-    FIELDS.forEach(([k])=>{ let i=map[k]; if(!(i>=0&&i<head.length)) i=head.findIndex((h,j)=>!used.has(j)&&HINT[k].test(h)); map[k]=i; if(i>=0) used.add(i); }); }
-  function mapUI(){
-    $('trMap').innerHTML=FIELDS.map(([k,l])=>`<div class="fgroup"><label>${l} column</label><select data-k="${k}"><option value="-1">(none)</option>${head.map((h,i)=>`<option value="${i}"${map[k]===i?' selected':''}>${esc(h||'Column '+(i+1))}</option>`).join('')}</select></div>`).join('');
-    $('trMap').querySelectorAll('select').forEach(s=>s.onchange=()=>{map[s.dataset.k]=+s.value; sv('trMapSel',map); render();});
+  function ago(t){ const m=Math.round((Date.now()-t)/60000); if(m<1) return 'just now'; if(m<60) return m+' min ago'; const h=Math.round(m/60); if(h<24) return h+' h ago'; return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+  function pill(cls,txt){ const p=$('tkPill'); p.className='tk-pill'+(cls?' '+cls:''); p.querySelector('span').textContent=txt; }
+  function pillFail(){
+    if(src==='cache') pill('warn','Can’t reach the sheet · showing your last sync, '+ago(syncedAt));
+    else if(src==='snap') pill('warn','This page can’t reach Google Sheets · showing the '+fmtD(new Date(syncedAt))+' snapshot. Open the downloaded file for live data.');
   }
-  const col=(r,k)=>map[k]>=0?(r[map[k]]||''):'';
+  function updPill(){ if(src==='live'&&!busy) pill('live','Live from Google Sheets · synced '+ago(syncedAt)); }
+  setInterval(()=>{ if(src==='live') updPill(); },30000);
 
+  /* ---------- maths ---------- */
+  const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+  const addD=(d,n)=>{const x=new Date(d); x.setDate(x.getDate()+n); return x;};
+  const diff=(a,b)=>Math.round((day0(a)-day0(b))/DAY);
+  const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const fmtS=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const r2=v=>(Math.round(v*100)/100).toString();
+  const plural=(n,w)=>n+' '+(n===1?w:(/(s|x|ch)$/.test(w)?w+'es':w+'s'));
+
+  function compute(){
+    const today=day0(new Date()), {log,mods}=data;
+    const W=log.filter(x=>x.w);
+    const per={}; W.forEach(x=>{ per[x.mod]=(per[x.mod]||0)+1; });
+    mods.forEach(m=>{ m.done=Math.min(m.total, per[m.code]!=null?per[m.code]:m.sheetDone); });
+    const total=mods.reduce((a,m)=>a+m.total,0), done=mods.reduce((a,m)=>a+m.done,0), remaining=Math.max(0,total-done);
+    const hours=W.reduce((a,x)=>a+x.hrs,0);
+    const byDay={}; W.forEach(x=>{const k=key(x.d); byDay[k]=(byDay[k]||0)+1;});
+    const first=W.length?W[0].d:today;
+    const span=Math.max(1,diff(today,first)+1);
+    const actDays=Object.keys(byDay).length;
+    const inLast=n=>W.filter(x=>diff(today,x.d)<n&&diff(today,x.d)>=0).length;
+    const actLast=n=>{let c=0; for(let i=0;i<n;i++) if(byDay[key(addD(today,-i))]) c++; return c;};
+    let streak=0, d=today; if(!byDay[key(d)]) d=addD(d,-1); while(byDay[key(d)]){streak++; d=addD(d,-1);}
+    const ds=Object.keys(byDay).map(k=>{const p=k.split('-'); return new Date(+p[0],p[1]-1,+p[2]);}).sort((a,b)=>a-b);
+    let gap={n:0}; for(let i=1;i<ds.length;i++){ const g=diff(ds[i],ds[i-1])-1; if(g>gap.n) gap={n:g,from:addD(ds[i-1],1),to:addD(ds[i],-1)}; }
+    const pAll=done/span, p30=inLast(30)/30, p7=inLast(7)/7;
+    const pre=pd(cfg.pre)||new Date(2027,4,23), mains=pd(cfg.mains)||new Date(2027,7,20), buf=+cfg.buf||0;
+    const dP=Math.max(1,diff(pre,today)), dM=Math.max(1,diff(mains,today)), dB=Math.max(1,dP-buf);
+    const reqP=remaining/dP, reqB=remaining/dB, reqM=remaining/dM;
+    const hpc=W.length?hours/W.length:3;
+    const finish=p=>p>0?addD(today,Math.ceil(remaining/p)):null;
+    // papers
+    const pmap={}; mods.forEach(m=>{const o=pmap[m.paper]||(pmap[m.paper]={name:m.paper,total:0,done:0,mods:[]}); o.total+=m.total; o.done+=m.done; o.mods.push(m);});
+    const papers=Object.values(pmap).sort((a,b)=>(b.done/b.total)-(a.done/a.total)||b.total-a.total);
+    // notes & practice
+    const lvl=x=>x.ma?1:x.sh?2/3:x.run?1/3:0;
+    const depthOf=arr=>arr.length?arr.reduce((a,x)=>a+lvl(x),0)/arr.length:0;
+    const pracOf=arr=>arr.length?arr.filter(x=>x.pyq>0||x.mq>0).length/arr.length:0;
+    const modPaper={}; mods.forEach(m=>modPaper[m.code]=m.paper);
+    papers.forEach(p=>{ const rows=W.filter(x=>modPaper[x.mod]===p.name); p.depth=depthOf(rows); p.prac=pracOf(rows); p.cov=p.total?p.done/p.total:0;
+      p.score=Math.round(100*(0.6*p.cov+0.2*p.depth+0.2*p.prac)); p.runN=rows.filter(x=>x.run).length; p.shN=rows.filter(x=>x.sh).length; p.maN=rows.filter(x=>x.ma).length; p.pyqN=rows.filter(x=>x.pyq>0).length; });
+    const ind={
+      cov:Math.round(100*(total?done/total:0)),
+      pace:Math.round(Math.min(100,reqB>0?100*p7/reqB:100)),
+      cons:Math.round(100*actLast(30)/30),
+      depth:Math.round(100*depthOf(W)),
+      prac:Math.round(100*pracOf(W))
+    };
+    const score=Math.round(0.3*ind.cov+0.2*ind.pace+0.15*ind.cons+0.15*ind.depth+0.2*ind.prac);
+    // months, weekdays
+    const months=[]; { let c=new Date(first.getFullYear(),first.getMonth(),1); while(c<=today){ const n=W.filter(x=>x.d.getFullYear()===c.getFullYear()&&x.d.getMonth()===c.getMonth()).length; months.push({l:c.toLocaleString('en',{month:'short'}),v:n}); c=new Date(c.getFullYear(),c.getMonth()+1,1);} }
+    const wk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(l=>({l,v:0})); W.forEach(x=>wk[(x.d.getDay()+6)%7].v++);
+    // this week (Mon–Sun)
+    const mon=addD(today,-((today.getDay()+6)%7)), weekDone=W.filter(x=>x.d>=mon).length;
+    const weekTarget=Math.ceil(reqB*7);
+    return {today,log,W,mods,total,done,remaining,hours,byDay,first,span,actDays,streak,gap,pAll,p30,p7,in7:inLast(7),pre,mains,buf,dP,dM,dB,reqP,reqB,reqM,hpc,finish,papers,ind,score,months,wk,mon,weekDone,weekTarget,act30:actLast(30)};
+  }
+
+  /* ---------- render ---------- */
   function render(){
-    if(!rows.length) return;
-    const days=+$('trRange').value, now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-    let recs=rows.map(r=>({d:pd(col(r,'date')),s:col(r,'subject').trim(),t:col(r,'topic').trim(),h:ph(col(r,'hours')),st:col(r,'status').trim(),sc:psc(col(r,'score')),r}));
-    if(days&&map.date>=0){const cut=new Date(today); cut.setDate(cut.getDate()-days+1); recs=recs.filter(x=>x.d&&x.d>=cut);}
-    const hasH=map.hours>=0, hasD=map.date>=0, hasS=map.subject>=0, hasSt=map.status>=0, hasSc=map.score>=0;
-    const kp=[]; const add=(n,l)=>kp.push(`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`);
-    // dates/hours
-    const dayH={}; recs.forEach(x=>{ if(x.d){const k=dk(x.d); dayH[k]=(dayH[k]||0)+x.h+(hasH?0:1);} });
-    const tot=recs.reduce((a,x)=>a+x.h,0), ad=Object.keys(dayH).filter(k=>dayH[k]>0).length;
-    if(hasH){ add(f1(tot),'Total hours'); if(ad) add(f1(tot/ad),'Avg hrs / active day'); }
-    if(hasD){ add(ad,'Active days');
-      let s=0, d=new Date(today); if(!dayH[dk(d)]) d.setDate(d.getDate()-1);
-      while(dayH[dk(d)]>0){s++; d.setDate(d.getDate()-1);} add(s+' day'+(s===1?'':'s'),'Current streak');
-      if(hasH){const w=new Date(today); w.setDate(w.getDate()-6); add(f1(recs.filter(x=>x.d&&x.d>=w).reduce((a,x)=>a+x.h,0)),'Hours, last 7 days');} }
-    const done=recs.filter(x=>x.st&&isDone(x.st)).length, withSt=recs.filter(x=>x.st).length;
-    if(hasSt&&withSt) add(done+' / '+withSt+' ('+Math.round(done/withSt*100)+'%)','Topics done');
-    const sc=recs.filter(x=>x.sc!=null);
-    if(hasSc&&sc.length){ add(f1(sc[sc.length-1].sc),'Latest mock score'); add(f1(sc.reduce((a,x)=>a+x.sc,0)/sc.length)+' / '+f1(Math.max(...sc.map(x=>x.sc))),'Mock avg / best'); }
-    if(!kp.length) add(recs.length,'Rows');
+    if(!data) return; const S=compute();
+    renderDash(S); renderPace(S); renderReady(S); renderIns(S);
+    if(src!=='live') pillFail(); else updPill();
+  }
+  const k=(lab,val,sub,cls)=>`<div class="tk-k${cls&&cls.card?' '+cls.card:''}"><span>${lab}</span><b class="${cls&&cls.b||''}">${val}</b>${sub?`<span>${sub}</span>`:''}</div>`;
+  const bar=(pct,col)=>`<div class="tk-bar"><i style="width:${Math.max(0,Math.min(100,pct)).toFixed(1)}%;${col?'background:'+col:''}"></i></div>`;
+  const pctS=v=>(Math.round(v*1000)/10)+'%';
+  const PCOL=p=>p>=0.5?'var(--good)':p>0?'var(--gold)':'var(--maroon)';
 
-    let h=`<div class="stat-row">${kp.join('')}</div><div class="grid2b">`;
-    if(hasS) h+=`<div class="panel"><h3>${hasH?'Hours':'Entries'} by subject</h3><div class="chart-host" id="trC1"></div></div>`;
-    if(hasD&&hasH) h+=`<div class="panel"><h3>Weekly hours (last 12 weeks)</h3><div class="chart-host" id="trC2"></div></div>`;
-    if(hasSt&&withSt) h+=`<div class="panel"><h3>Status breakdown</h3><div class="chart-host" id="trC3"></div></div>`;
-    if(hasSc&&sc.length) h+=`<div class="panel"><h3>Mock score trend</h3><div class="chart-host" id="trC4"></div></div>`;
-    h+='</div>';
-    if(hasS){ const g={}; recs.forEach(x=>{const k=x.s||'(blank)'; const o=g[k]||(g[k]={n:0,h:0,d:0,st:0}); o.n++; o.h+=x.h; if(x.st){o.st++; if(isDone(x.st)) o.d++;}});
-      const ks=Object.keys(g).sort((a,b)=>(g[b].h||g[b].n)-(g[a].h||g[a].n));
-      h+=`<div class="panel"><h3>Subject progress</h3><div class="tbl-wrap"><table class="results"><thead><tr><th>Subject</th><th>Entries</th>${hasH?'<th>Hours</th>':''}${hasSt?'<th>Done</th><th>Progress</th>':''}</tr></thead><tbody>`+
-        ks.map(k=>{const o=g[k],p=o.st?Math.round(o.d/o.st*100):0; return `<tr><td><b>${esc(k)}</b></td><td>${o.n}</td>${hasH?`<td>${f1(o.h)}</td>`:''}${hasSt?`<td>${o.d}/${o.st}</td><td><div class="tr-bar"><i style="width:${p}%"></i></div></td>`:''}</tr>`;}).join('')+'</tbody></table></div></div>'; }
-    const last=recs.slice(-15).reverse();
-    h+=`<div class="panel"><h3>Latest entries</h3><div class="tbl-wrap"><table class="results"><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>`+last.map(x=>'<tr>'+head.map((_,i)=>`<td>${esc(x.r[i])}</td>`).join('')+'</tr>').join('')+'</tbody></table></div></div>';
-    $('trDash').innerHTML=h;
-
-    if($('trC1')){ const g={}; recs.forEach(x=>{const k=x.s||'(blank)'; g[k]=(g[k]||0)+(hasH?x.h:1);});
-      let ks=Object.keys(g).sort((a,b)=>g[b]-g[a]).slice(0,12); drawBarChart('trC1',ks,ks.map(k=>Math.round(g[k]*10)/10),{color:'#8c2f39'}); }
-    if($('trC2')){ const mon=new Date(today); mon.setDate(mon.getDate()-((mon.getDay()+6)%7)); const L=[],V=[];
-      for(let i=11;i>=0;i--){const s=new Date(mon); s.setDate(s.getDate()-7*i); const e=new Date(s); e.setDate(e.getDate()+7);
-        L.push(s.getDate()+' '+s.toLocaleString('en',{month:'short'})); V.push(Math.round(recs.filter(x=>x.d&&x.d>=s&&x.d<e).reduce((a,x)=>a+x.h,0)*10)/10);}
-      drawLineChart('trC2',L,V,{}); }
-    if($('trC3')){ const g={}; recs.forEach(x=>{if(x.st) g[x.st]=(g[x.st]||0)+1;}); const ks=Object.keys(g).sort((a,b)=>g[b]-g[a]).slice(0,7);
-      drawDonut('trC3',ks,ks.map(k=>g[k]),['#3f6b4a','#a9822f','#8c2f39','#2c3f60','#6b6455','#7a6420','#264566']); }
-    if($('trC4')){ const s2=hasD?sc.filter(x=>x.d).sort((a,b)=>a.d-b.d):sc; const arr=s2.length?s2:sc;
-      drawLineChart('trC4',arr.map((x,i)=>x.d?x.d.getDate()+'/'+(x.d.getMonth()+1):'#'+(i+1)),arr.map(x=>x.sc),{}); }
+  function renderDash(S){
+    const pct=S.total?S.done/S.total:0;
+    let h=`<section class="tk-kpis">
+      ${k('Prelims · '+fmtD(S.pre), S.dP+' days', 'Mains in '+S.dM+' days', {card:'dark'})}
+      <div class="tk-k"><span>Classes watched</span><b>${S.done} <small>/ ${S.total}</small></b>${bar(pct*100)}<span>${pctS(pct)} of the course</span></div>
+      ${k('Study hours', Math.round(S.hours)+' h', plural(S.actDays,'active day')+' since '+fmtS(S.first))}
+      ${k('Current streak', plural(S.streak,'day'), S.gap.n>=3?'Longest gap: '+S.gap.n+' days ('+S.gap.from.toLocaleString('en',{month:'short'})+')':'No long gaps')}
+      ${k('Last 7 days', S.in7+` <small>/ ${Math.ceil(S.reqP*7)} needed</small>`, r2(S.p7)+' a day · need '+r2(S.reqP), {b:S.p7>=S.reqP?'ok':'bad'})}
+    </section><div class="tk-row"><div class="tk-card"><h3>Progress by paper</h3>`;
+    S.papers.forEach(p=>{ h+=`<div class="tk-paper"><div><b>${esc(p.name)}</b><span>${p.done} / ${p.total} · <b>${pctS(p.cov)}</b></span></div>${bar(p.cov*100,PCOL(p.cov))}</div>`; });
+    h+=`</div><div class="tk-card grow"><div class="tk-ch"><h3>Study calendar</h3><span>Classes per day, ${fmtS(S.first)} – ${fmtS(S.today)}</span></div>${heat(S)}
+      <div class="tk-leg">None <i style="background:#ebe4d3"></i><i style="background:#d9c08a"></i><i style="background:#b88a2e"></i><i style="background:#8c2f39"></i> 3+ classes</div></div></div>`;
+    // modules
+    const order=S.mods.slice().sort((a,b)=>{ const r=m=>m.done>=m.total&&m.total?0:m.done>0?1:2; return r(a)-r(b)||b.total-a.total; });
+    const full=S.mods.filter(m=>m.total&&m.done>=m.total).length, prog=S.mods.filter(m=>m.done>0&&m.done<m.total).length;
+    const list=showAll?order:order.slice(0,10);
+    h+=`<div class="tk-card"><div class="tk-ch"><h3>Modules</h3><span>${full} fully watched · ${prog} in progress · ${S.mods.length-full-prog} not started</span></div>
+      <div class="tbl-wrap" style="overflow-x:auto"><table class="tk-t"><thead><tr><th scope="col" style="width:9%">Module</th><th scope="col" style="width:27%">Subject</th><th scope="col" style="width:8%">Paper</th><th scope="col" style="width:20%">Classes</th><th scope="col" style="width:8%">Notes</th><th scope="col" style="width:8%">PYQ</th><th scope="col" style="width:12%">Status</th></tr></thead><tbody>`;
+    list.forEach(m=>{
+      const fullW=m.total&&m.done>=m.total, rows=S.W.filter(x=>x.mod===m.code), notes=m.notes||rows.some(x=>x.run||x.sh||x.ma), pyq=m.pyq||rows.some(x=>x.pyq>0);
+      const st=fullW&&pyq?'<span class="tk-chip c1">Done</span>':fullW?'<span class="tk-chip c2">PYQ due</span>':m.done>0?'<span class="tk-chip c4">Watching</span>':'<span class="tk-mu">Not started</span>';
+      h+=`<tr><td>${esc(m.code)}</td><th scope="row">${esc(m.subj)}</th><td>${esc(m.paper)}</td><td><div style="display:flex;align-items:center;gap:8px"><span style="min-width:54px">${m.done} / ${m.total}</span><div style="flex:1;min-width:50px">${bar(m.total?m.done/m.total*100:0,PCOL(m.total?m.done/m.total:0))}</div></div></td><td>${m.done?(notes?'<span class="tk-y">Yes</span>':'<span class="tk-n">No</span>'):'—'}</td><td>${m.done?(pyq?'<span class="tk-y">Yes</span>':'<span class="tk-n">No</span>'):'—'}</td><td>${st}</td></tr>`;
+    });
+    h+=`</tbody></table></div>${S.mods.length>10?`<button type="button" class="tk-more" data-tk="all">${showAll?'Show fewer':'Show all '+S.mods.length+' modules'}</button>`:''}</div>`;
+    $('tkP-dash').innerHTML=h;
+  }
+  function heat(S){
+    const start=addD(S.first,-((S.first.getDay()+6)%7)); const n=diff(S.today,start)+1;
+    let cells=''; const months=[]; let lastM=-1;
+    for(let i=0;i<n;i++){ const d=addD(start,i), c=S.byDay[key(d)]||0, before=d<S.first;
+      cells+=`<span class="${before?'hx':c?'h'+Math.min(c,3):''}" title="${fmtD(d)}: ${plural(c,'class').replace('classs','classes')}"></span>`;
+      if(d.getDate()<=7&&d.getDay()===1&&d.getMonth()!==lastM){ months.push(d.toLocaleString('en',{month:'short'})); lastM=d.getMonth(); } }
+    return `<div class="tk-heat"><div class="tk-heat-d"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span>Sun</span></div><div class="tk-heat-g">${cells}</div></div><div class="tk-heat-m">${months.map(m=>`<span>${m}</span>`).join('')}</div>`;
   }
 
-  const cfg=ld('trCfg',null);
-  if(cfg){$('trUrl').value=cfg.u||''; $('trTab').value=cfg.t||''; $('trAuto').checked=cfg.a!==false;}
-  $('trGo').onclick=load; $('trRange').onchange=render;
-  $('trUrl').addEventListener('keydown',e=>{if(e.key==='Enter') load();});
+  function renderPace(S){
+    const bufW=S.buf?Math.round(S.buf/7)+' weeks':'';
+    let h=`<section class="tk-kpis">
+      ${k('Since day 1', r2(S.pAll)+' <small>/ day</small>')}
+      ${k('Last 30 days', r2(S.p30)+' <small>/ day</small>')}
+      ${k('Last 7 days', r2(S.p7)+' <small>/ day</small>')}
+      ${k('Needed for Prelims', r2(S.reqP)+' <small>/ day</small>','',{b:'bad'})}
+      ${S.buf?k('With '+bufW+' to revise', r2(S.reqB)+' <small>/ day</small>','',{card:'dark'}):k('Needed for Mains', r2(S.reqM)+' <small>/ day</small>','',{card:'dark'})}
+    </section>`;
+    h+=`<div class="tk-card"><div class="tk-ch"><h3>Classes done vs. what Prelims needs</h3>
+      <div class="tk-legend"><span><i style="border-top:3px solid var(--navy)"></i>Actual</span><span><i style="border-top:3px dashed var(--maroon)"></i>Needed by Prelims</span>${S.buf?`<span><i style="border-top:3px dashed var(--good)"></i>Needed (${bufW} to revise)</span>`:''}<span><i style="border-top:3px dotted var(--gold)"></i>At your 7-day pace</span></div></div>${chart(S)}</div>`;
+    const rows=[['Since day 1',S.pAll],['Last 30 days',S.p30],['Last 7 days',S.p7],['Just make Prelims',S.reqP]];
+    if(S.buf) rows.push(['Finish + '+bufW+' revision',S.reqB,1]);
+    [3,4].forEach(n=>{ if(n>S.reqB*1.05) rows.push([n+' classes a day',n]); });
+    h+=`<div class="tk-row"><div class="tk-card grow"><h3>When you finish, at each pace</h3><div style="overflow-x:auto"><table class="tk-t"><thead><tr><th scope="col" style="width:34%">Pace</th><th scope="col" style="width:15%">Classes / day</th><th scope="col" style="width:14%">Hours / day</th><th scope="col" style="width:17%">Finish</th><th scope="col" style="width:20%">vs Prelims</th></tr></thead><tbody>`;
+    rows.forEach(([l,p,hl])=>{ const f=S.finish(p); let vs='—';
+      if(f){ const dd=diff(S.pre,f); vs=Math.abs(p-S.reqP)<1e-9?'<span style="color:var(--gold);font-weight:700">No time to revise</span>':dd>=0?`<span class="tk-y">${plural(dd,'day')} spare</span>`:`<span class="tk-n">${plural(-dd,'day')} late</span>`; }
+      h+=`<tr${hl?' class="hl"':''}><th scope="row">${l}</th><td>${r2(p)}</td><td>${(Math.round(p*S.hpc*10)/10)}</td><td>${f?fmtD(f):'Never at this pace'}</td><td>${vs}</td></tr>`; });
+    h+=`</tbody></table></div><form class="tk-own" id="tkOwnF"><label>My own finish date<input type="date" id="tkOwn" value="${esc(cfg.own)}"></label><span id="tkOwnOut"></span></form></div>
+      <div class="tk-card" style="flex:1 1 320px"><h3>Classes by month</h3>${hbars(S.months)}<h3 style="margin-top:6px">Classes by weekday</h3>${hbars(S.wk)}<span style="font-size:12.5px;color:var(--muted)">${weekendNote(S)}</span></div></div>`;
+    $('tkP-pace').innerHTML=h; ownCalc(S);
+    $('tkOwn').addEventListener('change',()=>{ cfg.own=$('tkOwn').value; sv('tk_cfg',cfg); ownCalc(S); });
+    $('tkOwnF').addEventListener('submit',e=>e.preventDefault());
+  }
+  function ownCalc(S){ const o=$('tkOwnOut'), d=pd(cfg.own); if(!d){ o.innerHTML='Pick a date to see the pace it needs.'; return; }
+    const n=diff(d,S.today); if(n<=0){ o.innerHTML='Pick a date after today.'; return; }
+    const p=S.remaining/n; o.innerHTML=`needs <b>${r2(p)} classes a day</b> (about ${Math.round(p*S.hpc*10)/10} hours)`; }
+  function weekendNote(S){ const we=S.wk[5].v+S.wk[6].v, tot=S.W.length; return tot&&we/tot<0.2?`Weekends carry ${we} of your ${tot} classes — your lightest days.`:'Your classes are spread across the week.'; }
+  function hbars(arr){ const mx=Math.max(1,...arr.map(x=>x.v)); return arr.map(x=>`<div class="tk-hb"><span>${x.l}</span>${bar(x.v/mx*100,x.v===mx?'var(--navy-bg)':x.v<mx*0.4?'var(--gold)':'#5b7fa6')}<b>${x.v}</b></div>`).join(''); }
+  function chart(S){
+    const W=1200,H=330,x0=60,x1=1170,y0=300,yT=40;
+    const end=addD(S.pre,25), dSpan=Math.max(1,diff(end,S.first));
+    const X=d=>x0+(x1-x0)*diff(d,S.first)/dSpan, Y=v=>y0-(y0-yT)*v/Math.max(1,S.total);
+    let cum=0, pts=[]; const doneBefore=S.done-S.W.length; cum=Math.max(0,doneBefore);
+    for(let i=0;i<=diff(S.today,S.first);i++){ const d=addD(S.first,i); cum+=S.byDay[key(d)]||0; pts.push(X(d).toFixed(1)+','+Y(Math.min(cum,S.total)).toFixed(1)); }
+    const tx=X(S.today), ty=Y(S.done), px=X(S.pre);
+    const at7=Math.min(S.total,S.done+S.p7*S.dP), ex=X(end), at7e=Math.min(S.total,S.done+S.p7*diff(end,S.today));
+    let g='';
+    [0,0.25,0.5,0.75].forEach(f=>{ const v=Math.round(S.total*f/50)*50; if(f&&!v) return; g+=`<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="var(--line-soft)"/><text x="${x0-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`; });
+    g+=`<line x1="${x0}" y1="${yT}" x2="${x1}" y2="${yT}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${x0-8}" y="${yT+4}" text-anchor="end">${S.total}</text>`;
+    let c=new Date(S.first.getFullYear(),S.first.getMonth()+1,1); while(c<=end){ g+=`<text x="${X(c)}" y="${H-8}" text-anchor="middle">${c.toLocaleString('en',{month:'short'})}</text>`; c=new Date(c.getFullYear(),c.getMonth()+1,1); }
+    g+=`<line x1="${px}" y1="24" x2="${px}" y2="${y0}" stroke="var(--maroon)" stroke-width="1.5"/><text x="${px-6}" y="18" text-anchor="end" style="fill:var(--maroon);font-weight:700">Prelims · ${fmtS(S.pre)}</text>`;
+    g+=`<line x1="${tx}" y1="24" x2="${tx}" y2="${y0}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${tx+6}" y="18" style="fill:var(--ink);font-weight:600">Today</text>`;
+    g+=`<polyline points="${tx},${ty} ${px},${yT}" fill="none" stroke="var(--maroon)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+    if(S.buf){ const bx=X(addD(S.pre,-S.buf)); g+=`<polyline points="${tx},${ty} ${bx},${yT}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="${bx+6}" y="${yT-6}" style="fill:var(--good);font-weight:600">${fmtS(addD(S.pre,-S.buf))}</text>`; }
+    g+=`<polyline points="${tx},${ty} ${px},${Y(at7)} ${ex},${Y(at7e)}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="2 4"/>`;
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><circle cx="${tx}" cy="${ty}" r="5" fill="var(--navy)"/><text x="${tx-8}" y="${ty-10}" text-anchor="end" style="fill:var(--navy);font-weight:700;font-size:13px">${S.done} today</text>`;
+    g+=`<circle cx="${px}" cy="${Y(at7)}" r="5" fill="var(--gold)"/><text x="${px-10}" y="${Y(at7)-12}" text-anchor="end" style="fill:var(--gold);font-weight:700;font-size:13px">≈${Math.round(at7)} by Prelims</text>`;
+    return `<div style="overflow-x:auto"><svg class="tk-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative classes: ${S.done} done; at your 7-day pace about ${Math.round(at7)} of ${S.total} by Prelims">${g}</svg></div>`;
+  }
+
+  function renderReady(S){
+    const I=S.ind, col=s=>s>=60?'var(--good)':s>=35?'var(--gold)':'var(--maroon)';
+    const ang=Math.PI*(1-S.score/100), ex=(130+110*Math.cos(ang)).toFixed(1), ey=(130-110*Math.sin(ang)).toFixed(1);
+    const label=S.score>=75?'Exam ready':S.score>=55?'On the way':S.score>=35?'Building up':'Early stage';
+    const best=S.papers.filter(p=>p.cov>0).sort((a,b)=>b.score-a.score)[0];
+    const low=Object.entries({coverage:I.cov,practice:I.prac,'notes depth':I.depth,pace:I.pace,consistency:I.cons}).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
+    const fullNoPyq=S.mods.filter(m=>m.total&&m.done>=m.total&&!S.W.some(x=>x.mod===m.code&&x.pyq>0)&&!m.pyq).map(m=>m.subj);
+    const inds=[
+      ['Coverage',I.cov,`${S.done} of ${S.total} classes watched.`,`about ${r2(S.reqB)} classes a day clears the course${S.buf?' with '+Math.round(S.buf/7)+' weeks to revise':''}.`],
+      ['On-track pace',I.pace,`${r2(S.p7)} a day this week against ${r2(S.reqB)} needed.`, S.wk[5].v+S.wk[6].v<S.W.length*0.2?'one more class on Saturdays and Sundays.':'add one class on your lightest day.'],
+      ['Consistency',I.cons,`Studied on ${S.act30} of the last 30 days; ${plural(S.streak,'day')} streak now.`, S.gap.n>=7?`avoid gaps over 2 days — ${S.gap.from.toLocaleString('en',{month:'long'})} lost ${S.gap.n}.`:'keep gaps under 2 days.'],
+      ['Notes depth',I.depth,`Running notes on ${S.W.filter(x=>x.run).length} of ${S.W.length} classes; ${S.W.filter(x=>x.sh).length} short, ${S.W.filter(x=>x.ma).length} mastered.`, best?`turn ${esc(best.mods.filter(m=>m.done).sort((a,b)=>b.done-a.done)[0].subj)} running notes into short notes.`:'start running notes with each class.'],
+      ['Practice',I.prac,S.W.some(x=>x.pyq>0||x.mq>0)?`PYQs or Mains answers logged on ${S.W.filter(x=>x.pyq>0||x.mq>0).length} classes.`:'No PYQs or Mains answers logged yet.', fullNoPyq.length?`start PYQs for ${esc(fullNoPyq.join(', '))} — fully watched.`:'log PYQ attempts as you finish each module.']
+    ];
+    let h=`<div class="tk-row"><div class="tk-gauge"><span class="k">Prelims readiness</span>
+      <svg viewBox="0 0 260 150" width="260" height="150" role="img" aria-label="Readiness ${S.score} out of 100"><path d="M20 130 A110 110 0 0 1 240 130" fill="none" stroke="#2c3d5c" stroke-width="20" stroke-linecap="round"/>${S.score>0?`<path d="M20 130 A110 110 0 0 1 ${ex} ${ey}" fill="none" stroke="#d1a74b" stroke-width="20" stroke-linecap="round"/>`:''}<text x="130" y="118" text-anchor="middle" style="font:700 54px 'Source Serif 4',serif;fill:#fff">${S.score}</text><text x="130" y="142" text-anchor="middle" style="font:13px Inter,sans-serif;fill:#c9d2df">out of 100</text></svg>
+      <b>${label}</b><p>${best?'Strongest paper: '+esc(best.name)+'. ':''}${low[0][0].toUpperCase()+low[0].slice(1)} and ${low[1]} hold the score down most.</p><small>Recalculated on every sync</small></div><div class="tk-inds">`;
+    inds.forEach(([n,s,w,f])=>{ h+=`<div class="tk-ind"><div><b>${n}</b><b class="sc" style="color:${col(s)}">${s}</b></div>${bar(s,col(s))}<p>${w}</p><p class="fx"><b>Raise it:</b> ${f}</p></div>`; });
+    h+=`</div></div><div class="tk-card"><div class="tk-ch"><h3>Readiness by paper</h3><span>Watched → notes → PYQ practice</span></div><div style="overflow-x:auto"><table class="tk-t"><thead><tr><th scope="col" style="width:16%">Paper</th><th scope="col" style="width:20%">Watched</th><th scope="col" style="width:20%">Notes level</th><th scope="col" style="width:16%">PYQ practice</th><th scope="col" style="width:10%">Score</th><th scope="col" style="width:18%">Status</th></tr></thead><tbody>`;
+    S.papers.forEach(p=>{ const nl=p.maN?'Mastered on '+p.maN:p.shN?'Short notes on '+p.shN:p.runN?'Running notes':'—';
+      const st=p.score>=60?'<span class="tk-chip c1">Ready</span>':p.cov>=0.5?'<span class="tk-chip c1">Strong start</span>':p.cov>0?'<span class="tk-chip c2">Thin</span>':'<span class="tk-chip c3">Not started</span>';
+      h+=`<tr><th scope="row">${esc(p.name)}</th><td>${p.done} / ${p.total} · ${Math.round(p.cov*100)}%</td><td>${nl}</td><td>${p.done?(p.pyqN?p.pyqN+' classes':'<span class="tk-n">None yet</span>'):'—'}</td><td><b>${p.score}</b></td><td>${st}</td></tr>`; });
+    h+=`</tbody></table></div><p style="margin:0;font-size:12.5px;color:var(--muted)">How the score works: coverage 30%, on-track pace 20%, practice 20%, notes depth 15%, consistency 15%. A paper’s score: watched 60%, notes 20%, PYQ 20%.</p></div>`;
+    $('tkP-ready').innerHTML=h;
+  }
+
+  function renderIns(S){
+    const bad=[], good=[], fix=[];
+    const f7=S.finish(S.p7);
+    if(f7){ const dd=diff(f7,S.pre); if(dd>0) bad.push([`At your 7-day pace you finish on ${fmtD(f7)} — ${plural(dd,'day')} after Prelims.`,`You are doing ${r2(S.p7)} a day. Prelims needs ${r2(S.reqP)}${S.buf?`; ${r2(S.reqB)} keeps ${Math.round(S.buf/7)} weeks free for revision`:''}.`,'pace','See pace scenarios']);
+      else good.push([`At your 7-day pace you finish on ${fmtD(f7)}.`,`That is ${plural(-dd,'day')} before Prelims.`]); }
+    else bad.push(['No classes in the last 7 days.',`Prelims needs ${r2(S.reqP)} a day from here.`,'pace','See pace scenarios']);
+    S.papers.filter(p=>p.done===0).sort((a,b)=>b.total-a.total).slice(0,1).forEach(p=>bad.push([`${esc(p.name)} has not started: ${p.total} classes, ${Math.round(p.total/S.total*100)}% of the course.`,`${plural(p.mods.length,'module')} at zero — ${esc(p.mods.map(m=>m.subj).join(', '))}.`,'dash','Open modules']));
+    const fullNo=S.mods.filter(m=>m.total&&m.done>=m.total&&!m.pyq&&!S.W.some(x=>x.mod===m.code&&(x.pyq>0||x.mq>0)));
+    if(fullNo.length) bad.push([`${fullNo.length===1?'One module is':plural(fullNo.length,'module')+' are'} fully watched but ${fullNo.length===1?'has':'have'} no practice.`,`${esc(fullNo.map(m=>m.subj+' ('+m.total+')').join(', '))} ${fullNo.length===1?'is':'are'} done, with no PYQs or Mains answers logged.`,'ready','See readiness']);
+    if(S.gap.n>=7){ const lost=Math.round(S.gap.n*Math.max(...S.months.map(m=>m.v))/30); bad.push([`You went ${S.gap.n} days without a class (${fmtS(S.gap.from)} – ${fmtS(S.gap.to)}).`,`At your best month’s pace that gap cost about ${plural(lost,'class').replace('classs','classes')}.`,'dash','View calendar']); }
+    const we=S.wk[5].v+S.wk[6].v; if(S.W.length>=10&&we/S.W.length<0.2){ const add=Math.round(S.dP/7*2); bad.push([`Weekends carry only ${we} of ${S.W.length} classes.`,`One class on each Saturday and Sunday adds about ${add} classes by Prelims.`,'pace','View weekday pattern']); }
+    // going well
+    const big=S.mods.filter(m=>m.total&&m.done>=m.total).sort((a,b)=>b.total-a.total)[0];
+    if(big) good.push([`${esc(big.subj)} is complete — ${big.total} classes, your largest finished module.`,`${S.mods.filter(m=>m.total&&m.done>=m.total).length} modules fully watched so far.`]);
+    const weeks=[]; for(let i=0;i<Math.floor(S.span/7);i++){ const e=addD(S.today,-7*i), s=addD(e,-6); weeks.push(S.W.filter(x=>x.d>=s&&x.d<=e).length); }
+    if(weeks.length>1&&weeks[0]>0&&weeks[0]>=Math.max(...weeks.slice(1,9))) good.push(['Your best week in two months.',`${plural(weeks[0],'class').replace('classs','classes')} in the last 7 days${S.streak>1?', and a '+S.streak+'-day streak running':''}.`]);
+    else if(S.streak>=3) good.push([`${S.streak}-day streak running.`,`${plural(S.in7,'class').replace('classs','classes')} in the last 7 days.`]);
+    const runN=S.W.filter(x=>x.run||x.sh||x.ma).length; if(S.W.length&&runN/S.W.length>=0.8) good.push(['Notes keep up with watching.',`Notes on ${runN} of ${S.W.length} classes watched.`]);
+    // sheet checks
+    const hs=new Set(S.W.map(x=>x.hrs)); if(S.W.length>10&&hs.size===1) fix.push([`Every class is logged as ${[...hs][0]} hours.`,'Log the real time to see true study hours.']);
+    const sorted=S.mods.filter(m=>m.start&&m.end).sort((a,b)=>a.start-b.start); for(let i=1;i<sorted.length;i++){ const a=sorted[i-1], b=sorted[i]; if(b.start>a.end+1){ fix.push([`Classes ${a.end+1}–${b.start-1} belong to no module.`,'Add them to a module if they are part of the course.']); break; } }
+    const known=new Set(S.mods.map(m=>m.code)), stray=S.W.filter(x=>x.mod&&!known.has(x.mod)); if(stray.length) fix.push([`${plural(stray.length,'log row')} use a module code not in Class_Tracker.`,esc([...new Set(stray.map(x=>x.mod))].join(', '))]);
+    // weekly target
+    const next=S.mods.find(m=>m.done>0&&m.done<m.total), weakP=S.papers.filter(p=>p.done===0).sort((a,b)=>b.total-a.total)[0];
+    const sun=addD(S.mon,6), wpct=S.weekTarget?Math.min(100,S.weekDone/S.weekTarget*100):0;
+    let h=`<section class="tk-target"><div><span class="k">This week’s target</span><b>${S.weekTarget} classes by ${sun.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}</b><p>${next?`Finish ${esc(next.subj)} (${next.total-next.done} left)`:'Keep going module by module'}${weakP?`, then open your first ${esc(weakP.name)} module`:''}. That is ${r2(S.reqB)} a day, the pace that ${S.buf?'leaves '+Math.round(S.buf/7)+' weeks to revise before Prelims':'finishes by Prelims'}.</p></div><div>Done this week: ${S.weekDone} of ${S.weekTarget}${bar(wpct)}</div></section>`;
+    const card=(arr,c)=>arr.map(([t,d,go,cta])=>`<article class="tk-ins ${c}"><b>${t}</b><span>${d}</span>${go?`<a data-tkgo="${go}" tabindex="0" role="button">${cta} ›</a>`:''}</article>`).join('');
+    h+=`<div class="tk-row"><div class="tk-icol"><h3 style="color:var(--maroon)">Needs attention</h3>${bad.length?card(bad,''):'<div class="tk-empty">Nothing urgent. Keep the pace.</div>'}</div>
+      <div class="tk-icol"><h3 style="color:var(--good)">Going well</h3>${card(good,'g')||'<div class="tk-empty">Log a few more days to see what’s working.</div>'}${fix.length?`<h3 style="color:var(--gold);margin-top:8px">Check your sheet</h3>${card(fix,'c')}`:''}</div></div>`;
+    $('tkP-ins').innerHTML=h;
+  }
+
+  /* ---------- wiring ---------- */
+  function setPane(p){ pane=p; document.querySelectorAll('#tkTabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p)); document.querySelectorAll('.tk-pane').forEach(x=>x.classList.toggle('on',x.id==='tkP-'+p)); }
+  $('tkTabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-p]'); if(b) setPane(b.dataset.p); });
+  document.getElementById('view-tracker').addEventListener('click',e=>{
+    const a=e.target.closest('[data-tkgo]'); if(a){ setPane(a.dataset.tkgo); window.scrollTo({top:0,behavior:'smooth'}); }
+    const m=e.target.closest('[data-tk=all]'); if(m){ showAll=!showAll; render(); }
+  });
+  document.getElementById('view-tracker').addEventListener('keydown',e=>{ const a=e.target.closest('[data-tkgo]'); if(a&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); a.click(); } });
+  $('tkRefresh').onclick=()=>sync();
+  $('tkSetBtn').onclick=()=>{ const f=$('tkSet'), o=f.hidden; f.hidden=!o; $('tkSetBtn').setAttribute('aria-expanded',String(o)); };
+  $('tkUrl').value=cfg.url; $('tkPre').value=cfg.pre; $('tkMains').value=cfg.mains; $('tkBuf').value=String(cfg.buf); $('tkAuto').checked=!!cfg.auto;
+  $('tkSet').addEventListener('submit',e=>{ e.preventDefault();
+    const changed=$('tkUrl').value.trim()!==cfg.url;
+    Object.assign(cfg,{url:$('tkUrl').value.trim(),pre:$('tkPre').value||DEF.pre,mains:$('tkMains').value||DEF.mains,buf:+$('tkBuf').value,auto:$('tkAuto').checked}); sv('tk_cfg',cfg);
+    if(changed){ data=null; src=''; try{localStorage.removeItem('tk_cache');}catch(x){} }
+    $('tkSet').hidden=true; $('tkSetBtn').setAttribute('aria-expanded','false'); if(data) render(); sync(); });
   const active=()=>document.getElementById('view-tracker').classList.contains('active');
-  document.querySelector('.tab[data-view="tracker"]').addEventListener('click',()=>{ if($('trUrl').value&&Date.now()-loadedAt>30000) load(); });
-  setInterval(()=>{ if(active()&&$('trAuto').checked&&$('trUrl').value) load(); },300000);
-  window.addEventListener('focus',()=>{ if(active()&&$('trAuto').checked&&$('trUrl').value&&Date.now()-loadedAt>60000) load(); });
+  let started=false;
+  const start=()=>{ if(!started){ started=true; sync(); } else if(Date.now()-syncedAt>60000&&src==='live') sync(); };
+  document.querySelector('.tab[data-view="tracker"]').addEventListener('click',start);
+  new MutationObserver(()=>{ if(active()) start(); }).observe(document.getElementById('view-tracker'),{attributes:true,attributeFilter:['class']});
+  setInterval(()=>{ if(active()&&cfg.auto&&src==='live') sync(); },300000);
+  window.addEventListener('focus',()=>{ if(active()&&cfg.auto&&started&&Date.now()-syncedAt>60000) sync(); });
+  document.getElementById('themeBtn')&&document.getElementById('themeBtn').addEventListener('click',()=>setTimeout(()=>{ if(data) render(); },0));
+  if(active()) start();
+  window.PrepTracker={sync, state:()=>data&&compute(), get src(){return src;}};
 })();
+
 </script>
 
 
@@ -4158,7 +4491,7 @@ renderStageDash();
     {id:'plan',label:'Plan my attempt',sub:'Tools for your own preparation',tone:'t2',items:[
       ['stand','Where would I stand?','Enter expected Mains and interview marks; see your rank in every batch.','target','Try my marks'],
       ['prelims','Prelims calculator','Score, cut-offs and how many questions you need to get right.','calc','Calculate'],
-      ['tracker','Prep tracker','Hours, topics and mock scores from your Google Sheet.','check','Connect a sheet'],
+      ['tracker','Prep tracker','Live dashboard, pace and readiness from your Google Sheet.','check','Open my tracker'],
       ['saved','My notes','Saved candidate notes, photos and your comparison list.','note','Open my notes']]},
     {id:'cadre',label:'Cadre & service',sub:'Official allocations and the 2026 policy',tone:'t3',items:[
       ['map','India cadre map','Where officers were allotted, by year, category and home state.','map','Open the map'],
