@@ -883,6 +883,9 @@
   .tk-ins.g{border-top-color:var(--good);} .tk-ins.c{border-top-color:var(--gold);}
   .tk-ins b{font-size:15.5px; line-height:1.35; color:var(--navy);} .tk-ins span{font-size:14px; line-height:1.5;} .tk-ins a{font-size:13px; font-weight:600; color:var(--maroon); cursor:pointer;}
   .tk-empty{background:var(--white); border:1px dashed var(--line); border-radius:10px; padding:28px; text-align:center; color:var(--muted); font-size:14px;}
+.tk-radar{width:100%; max-width:440px; height:auto; display:block; margin:0 auto; overflow:visible;}
+  .tk-radar text{font-family:'Inter',sans-serif; font-size:12px; fill:var(--muted);}
+  .tk-rnote{margin:0; font-size:13px; color:var(--muted); text-align:center;} .tk-rnote b{color:var(--ink);}
   @media (max-width:720px){ .tk-kpis{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;} .tk-kpis > :first-child{grid-column:1/-1;} .tk-k{padding:13px 14px;} .tk-title h2{font-size:26px;} .tk-tabs button{padding:10px 12px; font-size:14px;} .tk-k b{font-size:24px;} .tk-card{padding:16px;} .tk-target b{font-size:21px;} .tk-heat-g{grid-template-rows:repeat(7,11px); gap:2px;} .tk-heat-d{grid-template-rows:repeat(7,11px); gap:2px; font-size:9px; line-height:11px;} .tk-heat-m{padding-left:28px;} }
 </style>
 </head>
@@ -2857,6 +2860,24 @@ window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject
     return `<div style="overflow-x:auto"><svg class="tk-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative classes: ${S.done} done; at your 7-day pace about ${Math.round(at7)} of ${S.total} by Prelims">${g}</svg></div>`;
   }
 
+
+  function radar(axes,series,opt){
+    opt=opt||{}; const W=420,H=380,cx=210,cy=195,R=128,n=axes.length;
+    const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n, r=R*Math.max(0,Math.min(100,v))/100; return [cx+r*Math.cos(a), cy+r*Math.sin(a)];};
+    let g='';
+    [25,50,75,100].forEach(l=>{ g+=`<polygon points="${axes.map((_,i)=>pt(i,l).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--line-soft)" stroke-width="${l===100?1.5:1}"/>`; });
+    axes.forEach((a,i)=>{ const [x,y]=pt(i,100); g+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line-soft)"/>`;
+      const ang=-Math.PI/2+2*Math.PI*i/n, lx=cx+(R+22)*Math.cos(ang), ly=cy+(R+22)*Math.sin(ang), c=Math.cos(ang);
+      const anc=Math.abs(c)<0.2?'middle':c>0?'start':'end', dy=Math.sin(ang)>0.5?14:Math.sin(ang)<-0.5?-4:5;
+      g+=`<text x="${lx.toFixed(1)}" y="${(ly+dy).toFixed(1)}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600;font-size:13px">${esc(a)}</text>`; });
+    [50,100].forEach(l=>{ const [x,y]=pt(0,l); g+=`<text x="${x+5}" y="${y+4}" style="font-size:10px">${l}</text>`; });
+    series.forEach(s=>{ const ps=s.v.map((v,i)=>pt(i,v).map(q=>q.toFixed(1)).join(','));
+      g+=`<polygon points="${ps.join(' ')}" fill="${s.fill||'none'}" fill-opacity="${s.op||0.18}" stroke="${s.col}" stroke-width="${s.w||2.5}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round"/>`;
+      if(s.dots) s.v.forEach((v,i)=>{ const [x,y]=pt(i,v); g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${s.col}"><title>${esc(axes[i])}: ${v}</title></circle>`; }); });
+    return `<svg class="tk-radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label||'Radar chart')}">${g}</svg>`;
+  }
+  const leg=items=>`<div class="tk-legend" style="justify-content:center">${items.map(([c,t,d])=>`<span><i style="border-top:3px ${d?'dashed':'solid'} ${c}"></i>${t}</span>`).join('')}</div>`;
+
   function renderReady(S){
     const I=S.ind, col=s=>s>=60?'var(--good)':s>=35?'var(--gold)':'var(--maroon)';
     const ang=Math.PI*(1-S.score/100), ex=(130+110*Math.cos(ang)).toFixed(1), ey=(130-110*Math.sin(ang)).toFixed(1);
@@ -2875,7 +2896,18 @@ window.TK_SNAPSHOT={"at": "2026-12-11", "log": "Date,Class #,Module Code,Subject
       <svg viewBox="0 0 260 150" width="260" height="150" role="img" aria-label="Readiness ${S.score} out of 100"><path d="M20 130 A110 110 0 0 1 240 130" fill="none" stroke="#2c3d5c" stroke-width="20" stroke-linecap="round"/>${S.score>0?`<path d="M20 130 A110 110 0 0 1 ${ex} ${ey}" fill="none" stroke="#d1a74b" stroke-width="20" stroke-linecap="round"/>`:''}<text x="130" y="118" text-anchor="middle" style="font:700 54px 'Source Serif 4',serif;fill:#fff">${S.score}</text><text x="130" y="142" text-anchor="middle" style="font:13px Inter,sans-serif;fill:#c9d2df">out of 100</text></svg>
       <b>${label}</b><p>${best?'Strongest paper: '+esc(best.name)+'. ':''}${low[0][0].toUpperCase()+low[0].slice(1)} and ${low[1]} hold the score down most.</p><small>Recalculated on every sync</small></div><div class="tk-inds">`;
     inds.forEach(([n,s,w,f])=>{ h+=`<div class="tk-ind"><div><b>${n}</b><b class="sc" style="color:${col(s)}">${s}</b></div>${bar(s,col(s))}<p>${w}</p><p class="fx"><b>Raise it:</b> ${f}</p></div>`; });
-    h+=`</div></div><div class="tk-card"><div class="tk-ch"><h3>Readiness by paper</h3><span>Watched → notes → PYQ practice</span></div><div style="overflow-x:auto"><table class="tk-t"><thead><tr><th scope="col" style="width:16%">Paper</th><th scope="col" style="width:20%">Watched</th><th scope="col" style="width:20%">Notes level</th><th scope="col" style="width:16%">PYQ practice</th><th scope="col" style="width:10%">Score</th><th scope="col" style="width:18%">Status</th></tr></thead><tbody>`;
+    const iv=[I.cov,I.pace,I.cons,I.depth,I.prac], inames=['Coverage','On-track pace','Consistency','Notes depth','Practice'];
+    const hi=iv.indexOf(Math.max(...iv)), lo=iv.indexOf(Math.min(...iv));
+    const PO=['GS 1','GS 2','GS 3','GS 4','Essay'], pp=S.papers.slice().sort((a,b)=>{const ia=PO.indexOf(a.name),ib=PO.indexOf(b.name); return (ia<0?99:ia)-(ib<0?99:ib)||a.name.localeCompare(b.name);});
+    h+=`</div></div><div class="tk-row"><div class="tk-card"><div class="tk-ch"><h3>Readiness shape</h3><span>All five indicators, 0\u2013100</span></div>
+      ${radar(inames,[{v:[75,75,75,75,75],col:'var(--good)',w:1.5,dash:'5 4',op:0},{v:iv,col:'var(--maroon)',fill:'var(--maroon)',dots:1}],{label:'Readiness indicators: '+inames.map((n,i)=>n+' '+iv[i]).join(', ')})}
+      ${leg([['var(--maroon)','You'],['var(--good)','Exam-ready line (75)',1]])}
+      <p class="tk-rnote">Strongest: <b>${inames[hi]} ${iv[hi]}</b> \u00b7 Weakest: <b>${inames[lo]} ${iv[lo]}</b>. A rounder shape means balanced preparation.</p></div>`;
+    if(pp.length>=3) h+=`<div class="tk-card"><div class="tk-ch"><h3>Papers at a glance</h3><span>Watched vs. readiness score</span></div>
+      ${radar(pp.map(p=>p.name),[{v:pp.map(p=>Math.round(p.cov*100)),col:'var(--navy)',fill:'var(--navy)',op:0.12,dots:1},{v:pp.map(p=>p.score),col:'var(--gold)',fill:'var(--gold)',op:0.22,dots:1}],{label:'By paper: '+pp.map(p=>p.name+' watched '+Math.round(p.cov*100)+'%, score '+p.score).join('; ')})}
+      ${leg([['var(--navy)','Watched %'],['var(--gold)','Readiness score']])}
+      <p class="tk-rnote">The gap between the two shapes is revision and PYQ practice still to do.</p></div>`;
+    h+=`</div><div class="tk-card"><div class="tk-ch"><h3>Readiness by paper</h3><span>Watched → notes → PYQ practice</span></div><div style="overflow-x:auto"><table class="tk-t"><thead><tr><th scope="col" style="width:16%">Paper</th><th scope="col" style="width:20%">Watched</th><th scope="col" style="width:20%">Notes level</th><th scope="col" style="width:16%">PYQ practice</th><th scope="col" style="width:10%">Score</th><th scope="col" style="width:18%">Status</th></tr></thead><tbody>`;
     S.papers.forEach(p=>{ const nl=p.maN?'Mastered on '+p.maN:p.shN?'Short notes on '+p.shN:p.runN?'Running notes':'—';
       const st=p.score>=60?'<span class="tk-chip c1">Ready</span>':p.cov>=0.5?'<span class="tk-chip c1">Strong start</span>':p.cov>0?'<span class="tk-chip c2">Thin</span>':'<span class="tk-chip c3">Not started</span>';
       h+=`<tr><th scope="row">${esc(p.name)}</th><td>${p.done} / ${p.total} · ${Math.round(p.cov*100)}%</td><td>${nl}</td><td>${p.done?(p.pyqN?p.pyqN+' classes':'<span class="tk-n">None yet</span>'):'—'}</td><td><b>${p.score}</b></td><td>${st}</td></tr>`; });
